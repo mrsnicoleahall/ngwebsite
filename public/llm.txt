@@ -318,6 +318,16 @@ Yes, NexGen integrates with popular business tools including Slack, Microsoft Te
 
 ## Blog Articles
 
+### Only 20% of Employees Feel Connected to Workplace Culture. The Real Issue Is Connection, Not Location.
+
+**URL:** https://nexgenworkplace.com/blog/only-20-of-employees-feel-connected-to-workplace-culture-the-real-issue-is-connection-not-location
+**Published:** 2026-01-22
+**Author:** Nicole Hall
+**Category:** News
+**Tags:** News, culture, connection, community, collaboration
+
+Only 20% of U.S. employees strongly feel connected to their organization’s culture. The issue is not where people work, but how well organizations support connection, communication, and visibility in
+
 ### Virtual Office vs Virtual Workplace: What’s the Difference and Why It Matters
 
 **URL:** https://nexgenworkplace.com/blog/virtual-office-vs-virtual-workplace-whats-the-difference-and-why-it-matters
@@ -386,7 +396,7 @@ Contact sales@ngvw.io for API documentation.
 
 This file follows the [llms.txt specification](https://llmstxt.org/) to provide comprehensive information about NexGen Virtual Workplace for AI assistants and large language models.
 
-**File Generated:** 2026-01-22T19:57:24.445Z
+**File Generated:** 2026-01-22T20:20:39.817Z
 **Website:** https://nexgenworkplace.com
 **Contact:** contact@nexgenworkplace.com
 

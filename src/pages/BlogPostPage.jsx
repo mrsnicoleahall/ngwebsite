@@ -2,8 +2,7 @@
 import React from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
-import { motion } from 'framer-motion';
-import { Calendar, User, ArrowLeft, Tag, Share2, Clock, ChevronRight, ChevronLeft } from 'lucide-react';
+import { Calendar, ArrowLeft, Tag, Share2, Clock, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/components/ui/use-toast';
 import { blogPosts } from '@/data/blogPosts';
@@ -59,7 +58,6 @@ const BlogPostPage = () => {
         <title>{metaTitle} | NexGen Virtual Workplace Blog</title>
         <meta name="description" content={metaDescription} />
         <meta name="keywords" content={post.tags?.join(', ')} />
-        <meta name="author" content={post.author} />
         <meta name="article:published_time" content={post.date} />
         <meta name="article:modified_time" content={post.updatedAt || post.date} />
         <meta name="article:section" content={post.category} />
@@ -100,7 +98,7 @@ const BlogPostPage = () => {
               <ChevronRight className="w-4 h-4" />
               <span className="text-slate-900 font-medium truncate max-w-[200px]">{post.title}</span>
             </div>
-            
+
             <Link to="/blog" className="inline-flex items-center text-sm font-medium text-brand-primary hover:text-brand-primary/80 transition-colors mb-6 group">
               <ArrowLeft className="w-4 h-4 mr-2 group-hover:-translate-x-1 transition-transform" />
               Back to Blog
@@ -111,12 +109,6 @@ const BlogPostPage = () => {
             </h1>
 
             <div className="flex flex-wrap items-center gap-6 text-slate-500 text-sm">
-              <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-full bg-brand-primary/10 flex items-center justify-center">
-                  <User className="w-4 h-4 text-brand-primary" />
-                </div>
-                <span className="font-medium text-slate-900">{post.author}</span>
-              </div>
               <div className="flex items-center gap-2">
                 <Calendar className="w-4 h-4" />
                 <span>{new Date(post.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
@@ -134,38 +126,35 @@ const BlogPostPage = () => {
         </div>
 
         {/* Featured Image */}
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 mb-12">
-           {/* Added margin top negative to pull it up slightly or just use standard spacing */}
-        </div>
         <div className="w-full h-[400px] md:h-[500px] bg-slate-100 overflow-hidden relative">
-          <img 
-            src={post.image} 
-            alt={post.title} 
+          <img
+            src={post.image}
+            alt={post.title}
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-60" />
         </div>
 
         {/* Content */}
         <article className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <div 
-            className="prose prose-lg prose-slate max-w-none prose-headings:font-bold prose-headings:text-slate-900 prose-p:text-slate-600 prose-a:text-brand-primary hover:prose-a:text-brand-primary/80"
+          {/* Ghost Content - styled by @tailwindcss/typography */}
+          <div
+            className="prose prose-lg max-w-none"
             dangerouslySetInnerHTML={{ __html: post.content }}
           />
 
           {/* Tags */}
           <div className="mt-12 pt-8 border-t border-slate-200">
             <h3 className="text-sm font-semibold text-slate-900 mb-4 flex items-center gap-2">
-              <Tag className="w-4 h-4" /> Related Topics:
+              <Tag className="w-4 h-4" /> Related Topics
             </h3>
             <div className="flex flex-wrap gap-2">
               {post.tags.map(tag => (
-                <Link 
-                  key={tag} 
-                  to={`/blog/tag/${tag}`}
-                  className="px-3 py-1 bg-slate-100 hover:bg-brand-primary/10 hover:text-brand-primary text-slate-600 rounded-full text-sm font-medium transition-colors"
+                <Link
+                  key={tag}
+                  to={`/blog/tag/${tag.toLowerCase().replace(/\s+/g, '-')}`}
+                  className="px-3 py-1.5 bg-slate-100 hover:bg-brand-primary/10 hover:text-brand-primary text-slate-600 rounded-full text-sm font-medium transition-colors"
                 >
-                  {tag}
+                  {tag.toLowerCase()}
                 </Link>
               ))}
             </div>
@@ -181,7 +170,7 @@ const BlogPostPage = () => {
                 <h4 className="font-bold text-slate-900 group-hover:text-brand-primary transition-colors line-clamp-2">{prevPost.title}</h4>
               </Link>
             ) : <div />}
-            
+
             {nextPost ? (
               <Link to={`/blog/${nextPost.slug}`} className="group p-6 rounded-xl border border-slate-200 hover:border-brand-primary/30 hover:bg-slate-50 transition-all text-right">
                 <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2 block">Next Post</span>
@@ -191,6 +180,7 @@ const BlogPostPage = () => {
           </div>
         </div>
       </div>
+
     </>
   );
 };
