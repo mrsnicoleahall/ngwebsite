@@ -138,16 +138,10 @@
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://nexgenworkplace.com/blog/future-of-virtual-workplaces-why-static-tools-are-failing-modern-teams</loc>
+    <loc>https://nexgenworkplace.com/blog/virtual-office-vs-virtual-workplace-whats-the-difference-and-why-it-matters</loc>
     <lastmod>2026-01-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://nexgenworkplace.com/blog/tag/modern-teams</loc>
-    <lastmod>2026-01-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://nexgenworkplace.com/blog/tag/remote-environment</loc>
@@ -156,13 +150,43 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://nexgenworkplace.com/blog/coming-soon</loc>
+    <loc>https://nexgenworkplace.com/blog/tag/hybrid-environment</loc>
+    <lastmod>2026-01-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://nexgenworkplace.com/blog/tag/distributed-enterprise</loc>
+    <lastmod>2026-01-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://nexgenworkplace.com/blog/tag/modern-teams</loc>
+    <lastmod>2026-01-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://nexgenworkplace.com/blog/future-of-virtual-workplaces-why-static-tools-are-failing-modern-teams</loc>
     <lastmod>2026-01-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://nexgenworkplace.com/blog/tag/news</loc>
+    <loc>https://nexgenworkplace.com/blog/how-distributed-teams-can-improve-productivity-without-forcing-return-to-office</loc>
+    <lastmod>2026-01-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://nexgenworkplace.com/blog/tag/productivity</loc>
+    <lastmod>2026-01-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://nexgenworkplace.com/blog/tag/return-to-office-mandates</loc>
     <lastmod>2026-01-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>

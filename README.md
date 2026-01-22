@@ -66,13 +66,14 @@ nexgen/
 │
 ├── tools/                     # Build tools and scripts
 │   ├── prebuild.js           # Main pre-build orchestrator
+│   ├── prerender.js          # Static HTML generator (Puppeteer)
+│   ├── prerender-routes.js   # Route configuration for SSG
 │   ├── ghost-api.js          # Ghost CMS API client
 │   ├── generate-blog-data.js # Blog data generator
 │   ├── generate-sitemap.js   # Sitemap generator
 │   ├── fetch-rss.js          # RSS feed fetcher/generator
 │   ├── generate-ai-files.js  # AI optimization files generator
-│   ├── optimize-images.js    # Image optimization script
-│   └── prerender-routes.js   # Route configuration for SSG
+│   └── optimize-images.js    # Image optimization script
 │
 ├── .storybook/               # Storybook configuration
 │   ├── main.js
@@ -163,8 +164,42 @@ yarn build
 ```
 
 This command runs the following steps:
-1. **Pre-build**: Fetches Ghost CMS content, generates sitemap, RSS feeds, AI files
+1. **Pre-build**: Fetches Ghost CMS content, generates sitemap, RSS feeds, AI files, llms.txt
 2. **Vite Build**: Compiles and optimizes the React application
+3. **Pre-render**: Generates static HTML for every route (SEO-optimized)
+
+### Static HTML Generation
+
+The build generates individual HTML files for every route, not just a single SPA index.html:
+
+```
+dist/
+├── index.html              # Homepage
+├── 404.html                # 404 page
+├── about/index.html        # /about
+├── blog/index.html         # /blog
+├── blog/archive/index.html # /blog/archive
+├── blog/[slug]/index.html  # Individual blog posts
+├── blog/tag/[tag]/index.html # Tag archive pages
+├── contact/index.html      # /contact
+├── pricing/index.html      # /pricing
+├── pricing/ccaas/index.html # /pricing/ccaas
+└── ... (all 30+ routes)
+```
+
+This provides:
+- **SEO Benefits**: Each page is fully rendered HTML with meta tags
+- **Fast Initial Load**: No JavaScript required for first contentful paint
+- **Social Sharing**: Open Graph and Twitter cards work correctly
+- **Crawler Friendly**: Search engines can index all content
+
+### Build Commands
+
+| Command | Description |
+|---------|-------------|
+| `yarn build` | Full build: prebuild + vite + prerender |
+| `yarn build:spa` | SPA build only (no prerendering) |
+| `yarn prerender` | Run prerender step only (requires dist/) |
 
 ### Individual Generators
 
