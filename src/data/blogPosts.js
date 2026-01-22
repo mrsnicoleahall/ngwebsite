@@ -1,6 +1,6 @@
 /**
  * Blog Posts Data
- * Auto-generated from Ghost CMS on 2026-01-22T19:02:20.041Z
+ * Auto-generated from Ghost CMS on 2026-01-22T19:44:05.239Z
  * DO NOT EDIT MANUALLY - This file is regenerated on every build
  */
 
@@ -14,7 +14,7 @@ export const blogPosts = [
     "author": "Nicole Hall",
     "authorImage": null,
     "date": "2026-01-22",
-    "updatedAt": "2026-01-22T17:01:27.000+00:00",
+    "updatedAt": "2026-01-22T12:01:27.000-05:00",
     "category": "modern teams",
     "tags": [
       "modern teams",
@@ -40,7 +40,7 @@ export const blogPosts = [
     "author": "Nicole Hall",
     "authorImage": null,
     "date": "2026-01-22",
-    "updatedAt": "2026-01-22T16:53:32.000+00:00",
+    "updatedAt": "2026-01-22T11:53:32.000-05:00",
     "category": "News",
     "tags": [
       "News"

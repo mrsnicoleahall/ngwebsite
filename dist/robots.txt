@@ -7,79 +7,44 @@ Allow: /
 # Sitemaps
 Sitemap: https://nexgenworkplace.com/sitemap.xml
 
-# Crawl-delay for politeness
-Crawl-delay: 1
-
-# Disallow admin and private paths
-Disallow: /api/
-Disallow: /admin/
-Disallow: /_/
-Disallow: /private/
-
-# Allow all assets
-Allow: /assets/
-Allow: /images/
-
-# AI/LLM specific files
-Allow: /llms.txt
-Allow: /llms-full.txt
-Allow: /ai.txt
-Allow: /.well-known/ai-plugin.json
-
-# Allow feeds
-Allow: /rss.xml
-Allow: /atom.xml
-Allow: /feed.json
-
-# GPTBot (OpenAI)
+# AI/LLM Crawlers - Welcome!
 User-agent: GPTBot
 Allow: /
-Allow: /llms.txt
-Allow: /llms-full.txt
-Allow: /ai.txt
-Allow: /blog/
 
-# Google-Extended (Google AI)
+User-agent: ChatGPT-User
+Allow: /
+
 User-agent: Google-Extended
 Allow: /
 
-# Anthropic
-User-agent: anthropic-ai
-Allow: /
-Allow: /llms.txt
-Allow: /llms-full.txt
-Allow: /ai.txt
-
-# CCBot (Common Crawl)
-User-agent: CCBot
+User-agent: Anthropic-AI
 Allow: /
 
-# Specific search engines
-User-agent: Googlebot
+User-agent: ClaudeBot
 Allow: /
-Crawl-delay: 0
 
-User-agent: Bingbot
+User-agent: Claude-Web
 Allow: /
-Crawl-delay: 1
 
-User-agent: Slurp
+User-agent: Cohere-AI
 Allow: /
-Crawl-delay: 2
 
-User-agent: DuckDuckBot
+User-agent: PerplexityBot
 Allow: /
-Crawl-delay: 1
 
-# Block bad bots
-User-agent: AhrefsBot
-Disallow: /
+# LLM Documentation
+# llms.txt: https://nexgenworkplace.com/llms.txt
+# llm.txt: https://nexgenworkplace.com/llm.txt
+# ai.txt: https://nexgenworkplace.com/ai.txt
+# AI Plugin: https://nexgenworkplace.com/.well-known/ai-plugin.json
 
-User-agent: SemrushBot
-Disallow: /
+# Feeds
+# RSS: https://nexgenworkplace.com/rss.xml
+# Atom: https://nexgenworkplace.com/atom.xml
+# JSON Feed: https://nexgenworkplace.com/feed.json
 
-User-agent: MJ12bot
-Disallow: /
-
-User-agent: DotBot
-Disallow: /
+# Disallow admin/internal paths (if any)
+Disallow: /admin/
+Disallow: /api/
+Disallow: /*.json$
+Disallow: /cdn-cgi/

@@ -18,18 +18,18 @@ A modern, SEO-optimized React application for NexGen Virtual Workplace - a busin
 
 ```
 nexgen/
-├── public/                     # Static assets
-│   ├── robots.txt             # Search engine directives
+├── public/                     # Static assets (auto-generated on build)
+│   ├── robots.txt             # Search engine & AI crawler directives
 │   ├── sitemap.xml            # Auto-generated sitemap
 │   ├── rss.xml                # RSS 2.0 feed
 │   ├── atom.xml               # Atom feed
 │   ├── feed.json              # JSON feed
-│   ├── llms.txt               # AI/LLM optimization file
-│   ├── llms-full.txt          # Comprehensive AI documentation
+│   ├── llms.txt               # Comprehensive LLM documentation (~14 KB)
+│   ├── llm.txt                # Duplicate of llms.txt
 │   ├── ai.txt                 # AI assistant instructions
 │   ├── humans.txt             # Human-readable credits
 │   ├── .well-known/           # Well-known URIs
-│   │   └── ai-plugin.json     # AI plugin manifest
+│   │   └── ai-plugin.json     # OpenAI plugin manifest
 │   └── images/                # Image assets
 │       └── optimized/         # Auto-optimized images
 │
@@ -213,11 +213,30 @@ Every page includes:
 - **SoftwareApplication Schema**: Product information
 
 ### AI Optimization Files
-- `robots.txt`: Search engine and AI crawler directives
-- `llms.txt`: Concise page index for LLMs
-- `llms-full.txt`: Comprehensive site documentation
-- `ai.txt`: AI assistant guidelines
-- `.well-known/ai-plugin.json`: AI plugin manifest
+
+Following the [llms.txt specification](https://llmstxt.org/), comprehensive AI-ready documentation is generated on every build:
+
+| File | Size | Description |
+|------|------|-------------|
+| `llms.txt` | ~14 KB | Comprehensive site documentation for LLMs |
+| `llm.txt` | ~14 KB | Duplicate of llms.txt (alternate naming) |
+| `ai.txt` | ~2 KB | AI assistant behavioral instructions |
+| `robots.txt` | ~1 KB | Search engine and AI crawler directives |
+| `humans.txt` | ~0.5 KB | Human-readable site credits |
+| `.well-known/ai-plugin.json` | ~0.5 KB | OpenAI plugin manifest |
+
+**llms.txt Contents:**
+- Company information and contact details
+- Product descriptions and features
+- Solutions by business type (SMB, Enterprise, BPO, CCaaS)
+- Pricing tiers and plans
+- Integrations (Slack, Teams, Salesforce, etc.)
+- Use cases and benefits
+- FAQ content
+- All website pages with descriptions
+- Blog articles (pulled from Ghost CMS)
+- Technical information (feeds, security, API)
+- AI crawler welcome directives
 
 ### Feeds
 - RSS 2.0: `/rss.xml`

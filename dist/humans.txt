@@ -1,16 +1,27 @@
 /* TEAM */
 Company: NexGen Virtual Workplace
 Contact: contact@nexgenworkplace.com
-Location: 2234 N. Federal HWY, Ste. 1034, Boca Raton, FL 33431
+Twitter: https://twitter.com/nexgenworkplace
+Location: Boca Raton, FL, USA
 
 /* SITE */
 Last update: 2026-01-22
+Language: English
+Doctype: HTML5
 Standards: HTML5, CSS3, JavaScript ES6+
-Components: React, Vite, TailwindCSS
-Software: Visual Studio Code, Git
+Framework: React 18
+Build Tool: Vite 6
+Styling: TailwindCSS
+Animation: Framer Motion
+Icons: Lucide React
+CMS: Ghost
+Hosting: Cloudflare Pages
 
 /* THANKS */
-React - facebook.github.io/react
+React - react.dev
 Vite - vitejs.dev
 TailwindCSS - tailwindcss.com
+Framer Motion - framer.com/motion
 Lucide Icons - lucide.dev
+Ghost CMS - ghost.org
+Cloudflare - cloudflare.com
