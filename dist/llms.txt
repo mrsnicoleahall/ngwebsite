@@ -396,7 +396,7 @@ Contact sales@ngvw.io for API documentation.
 
 This file follows the [llms.txt specification](https://llmstxt.org/) to provide comprehensive information about NexGen Virtual Workplace for AI assistants and large language models.
 
-**File Generated:** 2026-01-22T20:20:39.817Z
+**File Generated:** 2026-01-22T21:21:05.599Z
 **Website:** https://nexgenworkplace.com
 **Contact:** contact@nexgenworkplace.com
 

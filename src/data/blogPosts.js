@@ -1,6 +1,6 @@
 /**
  * Blog Posts Data
- * Auto-generated from Ghost CMS on 2026-01-22T20:20:39.513Z
+ * Auto-generated from Ghost CMS on 2026-01-22T21:21:05.278Z
  * DO NOT EDIT MANUALLY - This file is regenerated on every build
  */
 

@@ -12,7 +12,8 @@ A modern, SEO-optimized React application for NexGen Virtual Workplace - a busin
 - **Icons**: Lucide React
 - **SEO**: React Helmet with JSON-LD structured data
 - **CMS**: Ghost CMS integration
-- **Documentation**: Storybook 10
+- **Typography**: @tailwindcss/typography for rich content
+- **Documentation**: Storybook 8.6
 
 ## 📁 Project Structure
 
@@ -30,6 +31,11 @@ nexgen/
 │   ├── humans.txt             # Human-readable credits
 │   ├── .well-known/           # Well-known URIs
 │   │   └── ai-plugin.json     # OpenAI plugin manifest
+│   ├── brand/                 # Brand assets (logos, icons)
+│   │   ├── NexGenLongLogo.*   # Horizontal logo (SVG, PNG, PNG@2x)
+│   │   ├── NexGenTallLogo.*   # Vertical logo (SVG, PNG, PNG@2x)
+│   │   ├── triangle.*         # Triangle icon (SVG, PNG, PNG@2x)
+│   │   └── tinytriangle.*     # Small triangle (SVG, PNG, PNG@2x)
 │   └── images/                # Image assets
 │       └── optimized/         # Auto-optimized images
 │
@@ -57,6 +63,7 @@ nexgen/
 │   │   └── seo.js            # SEO schema generators
 │   │
 │   ├── stories/              # Storybook stories
+│   │   ├── BrandAssets.stories.jsx  # Downloadable logos & icons
 │   │   ├── Button.stories.jsx
 │   │   ├── Colors.stories.jsx
 │   │   └── Typography.stories.jsx
@@ -76,8 +83,8 @@ nexgen/
 │   └── optimize-images.js    # Image optimization script
 │
 ├── .storybook/               # Storybook configuration
-│   ├── main.js
-│   └── preview.js
+│   ├── main.ts
+│   └── preview.ts
 │
 ├── .workers/                  # Cloudflare Workers (backend)
 │   ├── zoho/
@@ -94,12 +101,18 @@ The design system is documented in Storybook and the StyleGuidePage.
 
 ### Brand Colors
 
-| Name | Hex | Tailwind | Usage |
-|------|-----|----------|-------|
-| Primary Green | `#3FBA8F` | `emerald-500` | Main brand color, links, success |
-| Accent Orange | `#F5A25D` | `orange-500` | CTAs, highlights, attention |
-| Secondary Blue | `#1E3A5F` | `slate-800` | Professional backgrounds |
-| Dark Slate | `#0F172A` | `slate-900` | Primary dark background |
+| Name | Hex | Tailwind Class | Usage |
+|------|-----|----------------|-------|
+| Primary Green | `#3FBA8F` | `brand-primary` | Main brand color, links, success |
+| Accent Orange | `#F76E23` | `brand-accent` | CTAs, highlights, attention |
+| Secondary Blue | `#1E3A5F` | `brand-secondary` | Professional backgrounds |
+| Neutral Gray | `#6B7280` | `brand-gray` | Text, borders, muted elements |
+| Dark Slate | `#0F172A` | `brand-dark` | Primary dark background |
+
+### Brand Assets
+
+Logo and icon assets are available in `/public/brand/` in multiple formats (SVG, PNG, PNG@2x).
+View and download all assets in Storybook under **Brand > Assets**.
 
 ### Typography
 

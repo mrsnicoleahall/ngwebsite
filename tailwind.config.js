@@ -23,11 +23,12 @@ module.exports = {
 				background: 'hsl(var(--background))',
 				foreground: 'hsl(var(--foreground))',
         
-        // Custom Brand Palette - Updated for Green Primary, Orange Accent
+        // Custom Brand Palette
         brand: {
-          primary: '#3FBA8F', // Green (Dominant) - REPLACED RGBA
+          primary: '#3FBA8F', // Green (Dominant)
           accent: '#F76E23', // Orange (Highlights/CTAs)
           secondary: '#1E3A5F', // Deep Blue
+          gray: '#6B7280', // Neutral Gray (text, borders)
           tertiary: '#8B5CF6', // Purple
           warm: '#D4A574', // Warm Tan
           dark: '#0F172A', // Dark Slate

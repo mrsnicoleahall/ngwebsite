@@ -1,11 +1,9 @@
-import { Button } from '../components/ui/button';
+import React from 'react';
+import { Button } from '@/components/ui/button';
+import { ArrowRight, Download, Mail, Plus, Trash2, Settings, Loader2 } from 'lucide-react';
 
-/**
- * Primary UI component for user interaction
- * Based on the NexGen design system
- */
 export default {
-  title: 'Components/Button',
+  title: 'UI/Button',
   component: Button,
   tags: ['autodocs'],
   parameters: {
@@ -18,12 +16,12 @@ export default {
   },
   argTypes: {
     variant: {
-      control: { type: 'select' },
+      control: 'select',
       options: ['default', 'destructive', 'outline', 'secondary', 'ghost', 'link'],
       description: 'The visual style of the button'
     },
     size: {
-      control: { type: 'select' },
+      control: 'select',
       options: ['default', 'sm', 'lg', 'icon'],
       description: 'The size of the button'
     },
@@ -35,83 +33,126 @@ export default {
       control: 'text',
       description: 'Button label'
     }
-  }
+  },
 };
 
-// Primary CTA Button (Orange)
-export const Primary = {
+export const Default = {
   args: {
-    children: 'Get Started',
-    className: 'bg-orange-500 hover:bg-orange-600 text-white shadow-lg shadow-orange-500/30'
-  }
+    children: 'Button',
+  },
 };
 
-// Secondary Button (Green)
-export const Secondary = {
-  args: {
-    children: 'Learn More',
-    className: 'bg-emerald-500 hover:bg-emerald-600 text-white'
-  }
-};
+export const AllVariants = () => (
+  <div className="flex flex-wrap gap-4">
+    <Button variant="default">Default</Button>
+    <Button variant="destructive">Destructive</Button>
+    <Button variant="outline">Outline</Button>
+    <Button variant="secondary">Secondary</Button>
+    <Button variant="ghost">Ghost</Button>
+    <Button variant="link">Link</Button>
+  </div>
+);
 
-// Outline Button
-export const Outline = {
-  args: {
-    children: 'Contact Us',
-    variant: 'outline',
-    className: 'border-emerald-500 text-emerald-500 hover:bg-emerald-500 hover:text-white'
-  }
-};
+export const AllSizes = () => (
+  <div className="flex flex-wrap items-center gap-4">
+    <Button size="sm">Small</Button>
+    <Button size="default">Default</Button>
+    <Button size="lg">Large</Button>
+    <Button size="icon">
+      <Plus className="h-4 w-4" />
+    </Button>
+  </div>
+);
 
-// Ghost Button
-export const Ghost = {
-  args: {
-    children: 'Cancel',
-    variant: 'ghost',
-    className: 'text-slate-300 hover:text-white hover:bg-slate-800'
-  }
-};
+export const WithIcons = () => (
+  <div className="flex flex-wrap gap-4">
+    <Button>
+      <Mail className="mr-2 h-4 w-4" /> Login with Email
+    </Button>
+    <Button variant="outline">
+      <Download className="mr-2 h-4 w-4" /> Download
+    </Button>
+    <Button>
+      Continue <ArrowRight className="ml-2 h-4 w-4" />
+    </Button>
+    <Button variant="destructive">
+      <Trash2 className="mr-2 h-4 w-4" /> Delete
+    </Button>
+  </div>
+);
 
-// Large Button
-export const Large = {
-  args: {
-    children: 'Book a Demo',
-    size: 'lg',
-    className: 'bg-orange-500 hover:bg-orange-600 text-white text-lg px-8 py-4'
-  }
-};
+export const IconButtons = () => (
+  <div className="flex gap-4">
+    <Button size="icon" variant="default">
+      <Plus className="h-4 w-4" />
+    </Button>
+    <Button size="icon" variant="outline">
+      <Settings className="h-4 w-4" />
+    </Button>
+    <Button size="icon" variant="ghost">
+      <Mail className="h-4 w-4" />
+    </Button>
+    <Button size="icon" variant="destructive">
+      <Trash2 className="h-4 w-4" />
+    </Button>
+  </div>
+);
 
-// Small Button
-export const Small = {
-  args: {
-    children: 'View Details',
-    size: 'sm',
-    className: 'bg-emerald-500 hover:bg-emerald-600 text-white'
-  }
-};
+export const Loading = () => (
+  <div className="flex gap-4">
+    <Button disabled>
+      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+      Please wait
+    </Button>
+    <Button variant="outline" disabled>
+      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+      Loading...
+    </Button>
+  </div>
+);
 
-// Disabled State
-export const Disabled = {
-  args: {
-    children: 'Disabled',
-    disabled: true,
-    className: 'bg-slate-600 text-slate-400 cursor-not-allowed'
-  }
-};
+export const Disabled = () => (
+  <div className="flex flex-wrap gap-4">
+    <Button disabled>Disabled</Button>
+    <Button variant="outline" disabled>Outline Disabled</Button>
+    <Button variant="secondary" disabled>Secondary Disabled</Button>
+    <Button variant="destructive" disabled>Destructive Disabled</Button>
+  </div>
+);
 
-// Button Group Example
-export const ButtonGroup = {
-  render: () => (
-    <div className="flex gap-4">
-      <Button className="bg-orange-500 hover:bg-orange-600 text-white">
-        Primary Action
-      </Button>
-      <Button className="bg-emerald-500 hover:bg-emerald-600 text-white">
-        Secondary
-      </Button>
-      <Button variant="outline" className="border-slate-500 text-slate-300 hover:bg-slate-800">
-        Cancel
-      </Button>
-    </div>
-  )
-};
+export const BrandCTA = () => (
+  <div className="flex flex-wrap gap-4">
+    <Button className="bg-brand-primary hover:bg-brand-primary/90 text-white">
+      Get Started <ArrowRight className="ml-2 h-4 w-4" />
+    </Button>
+    <Button className="bg-[#F5A25D] hover:bg-[#d98a48] text-white border-none">
+      Book a Demo <ArrowRight className="ml-2 h-4 w-4" />
+    </Button>
+    <Button className="bg-brand-secondary hover:bg-brand-secondary/90 text-white">
+      Learn More
+    </Button>
+  </div>
+);
+
+export const ButtonGroup = () => (
+  <div className="inline-flex rounded-xl border border-slate-200 overflow-hidden">
+    <Button variant="ghost" className="rounded-none border-r border-slate-200">
+      Day
+    </Button>
+    <Button variant="ghost" className="rounded-none border-r border-slate-200 bg-slate-100">
+      Week
+    </Button>
+    <Button variant="ghost" className="rounded-none">
+      Month
+    </Button>
+  </div>
+);
+
+export const FullWidth = () => (
+  <div className="w-96 space-y-4">
+    <Button className="w-full">Full Width Button</Button>
+    <Button variant="outline" className="w-full">
+      Full Width Outline
+    </Button>
+  </div>
+);
