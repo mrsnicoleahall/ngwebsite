@@ -5,45 +5,117 @@ import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { useToast } from '@/components/ui/use-toast';
-import { Mail, Phone, MapPin, Clock, Send } from 'lucide-react';
+import { Mail, Phone, MapPin, Clock, Send, Loader2, CheckCircle, AlertCircle } from 'lucide-react';
+import { submitContactMessage } from '@/lib/api';
 
 const ContactPage = () => {
-  const { toast } = useToast();
   const [formData, setFormData] = useState({
-    name: '',
+    fullName: '',
     email: '',
     company: '',
     phone: '',
-    message: ''
+    message: '',
+    website: '' // Honeypot field
   });
 
+  const [errors, setErrors] = useState({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState(null); // 'success' | 'error' | null
+  const [submitMessage, setSubmitMessage] = useState('');
+
   const handleChange = e => {
-    const {
-      name,
-      value
-    } = e.target;
+    const { name, value } = e.target;
     setFormData(prev => ({
       ...prev,
       [name]: value
     }));
+    // Clear error when user starts typing
+    if (errors[name]) {
+      setErrors(prev => ({ ...prev, [name]: null }));
+    }
+    // Clear submit status when user modifies form
+    if (submitStatus) {
+      setSubmitStatus(null);
+      setSubmitMessage('');
+    }
   };
 
-  const handleSubmit = e => {
+  const validateEmail = (email) => {
+    return /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(email);
+  };
+
+  const validate = () => {
+    const newErrors = {};
+
+    if (!formData.fullName.trim()) {
+      newErrors.fullName = 'Full name is required';
+    }
+
+    if (!formData.email.trim()) {
+      newErrors.email = 'Email is required';
+    } else if (!validateEmail(formData.email)) {
+      newErrors.email = 'Please enter a valid email address';
+    }
+
+    if (!formData.message.trim()) {
+      newErrors.message = 'Message is required';
+    }
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // Simulate form submission
-    toast({
-      title: "Message Sent!",
-      description: "Thanks for reaching out. We'll get back to you shortly.",
-      variant: "default"
-    });
-    setFormData({
-      name: '',
-      email: '',
-      company: '',
-      phone: '',
-      message: ''
-    });
+
+    // Honeypot check - if filled, silently "succeed"
+    if (formData.website) {
+      setSubmitStatus('success');
+      setSubmitMessage("Thanks for reaching out. We'll get back to you shortly.");
+      setFormData({
+        fullName: '',
+        email: '',
+        company: '',
+        phone: '',
+        message: '',
+        website: ''
+      });
+      return;
+    }
+
+    if (!validate()) {
+      return;
+    }
+
+    setIsSubmitting(true);
+    setSubmitStatus(null);
+    setSubmitMessage('');
+
+    try {
+      await submitContactMessage({
+        fullName: formData.fullName,
+        email: formData.email,
+        company: formData.company,
+        phone: formData.phone,
+        message: formData.message
+      });
+
+      setSubmitStatus('success');
+      setSubmitMessage("Thanks for reaching out. We'll get back to you shortly.");
+      setFormData({
+        fullName: '',
+        email: '',
+        company: '',
+        phone: '',
+        message: '',
+        website: ''
+      });
+    } catch (error) {
+      setSubmitStatus('error');
+      setSubmitMessage(error.message || 'Something went wrong. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const contactInfo = [{
@@ -100,10 +172,10 @@ const ContactPage = () => {
           </div>
         </section>
 
-        <section className="py-20"> {/* Added padding-top to increase spacing */}
+        <section className="py-20">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-12 lg:gap-20">
-              
+
               {/* Contact Information */}
               <motion.div initial={{
               opacity: 0,
@@ -129,15 +201,15 @@ const ContactPage = () => {
                       </div>;
                 })}
                 </div>
-                
+
                 <div className="bg-white p-8 rounded-xl border border-slate-200 shadow-sm">
                   <h3 className="text-xl font-semibold text-slate-900 mb-4">Global Headquarters</h3>
                   <div className="aspect-video w-full bg-slate-100 rounded-lg overflow-hidden relative">
                     <img src="https://horizons-cdn.hostinger.com/40c5e642-7286-4efc-9977-6fafba669628/bocaraton-Qd4zO.webp" alt="Workplace Map Location" className="w-full h-full object-cover opacity-90 hover:opacity-100 transition-opacity" loading="lazy" />
                     <div className="absolute inset-0 flex items-center justify-center">
-                      <a 
-                        href="https://maps.app.goo.gl/9zrfqCZ25SeWnaRo8" 
-                        target="_blank" 
+                      <a
+                        href="https://maps.app.goo.gl/9zrfqCZ25SeWnaRo8"
+                        target="_blank"
                         rel="noopener noreferrer"
                       >
                         <Button variant="secondary" className="bg-white/90 text-slate-900 hover:bg-white shadow-md">
@@ -161,37 +233,124 @@ const ContactPage = () => {
               delay: 0.4
             }} className="bg-white rounded-2xl p-8 border border-slate-200 shadow-xl">
                 <h2 className="text-2xl font-bold text-slate-900 mb-6">Send us a Message</h2>
+
+                {/* Status Messages */}
+                {submitStatus === 'success' && (
+                  <div className="mb-6 p-4 bg-green-50 border border-green-200 rounded-lg flex items-start gap-3">
+                    <CheckCircle className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+                    <p className="text-green-800 text-sm">{submitMessage}</p>
+                  </div>
+                )}
+
+                {submitStatus === 'error' && (
+                  <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg flex items-start gap-3">
+                    <AlertCircle className="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5" />
+                    <p className="text-red-800 text-sm">{submitMessage}</p>
+                  </div>
+                )}
+
                 <form onSubmit={handleSubmit} className="space-y-6">
+                  {/* Honeypot field - hidden from users */}
+                  <input
+                    type="text"
+                    name="website"
+                    value={formData.website}
+                    onChange={handleChange}
+                    className="absolute -left-[9999px] opacity-0 pointer-events-none"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                  />
+
                   <div className="grid sm:grid-cols-2 gap-6">
                     <div className="space-y-2">
-                      <label htmlFor="name" className="text-sm font-medium text-slate-700">Full Name</label>
-                      <Input id="name" name="name" value={formData.name} onChange={handleChange} placeholder="John Doe" className="bg-slate-50 border-slate-200 text-slate-900 placeholder:text-slate-400 focus:border-brand-primary" required />
+                      <label htmlFor="fullName" className="text-sm font-medium text-slate-700">
+                        Full Name <span className="text-red-500">*</span>
+                      </label>
+                      <Input
+                        id="fullName"
+                        name="fullName"
+                        value={formData.fullName}
+                        onChange={handleChange}
+                        placeholder="John Doe"
+                        className={`bg-slate-50 border-slate-200 text-slate-900 placeholder:text-slate-400 focus:border-brand-primary ${errors.fullName ? 'border-red-500' : ''}`}
+                      />
+                      {errors.fullName && <span className="text-xs text-red-500">{errors.fullName}</span>}
                     </div>
                     <div className="space-y-2">
-                      <label htmlFor="email" className="text-sm font-medium text-slate-700">Email Address</label>
-                      <Input id="email" name="email" type="email" value={formData.email} onChange={handleChange} placeholder="john@company.com" className="bg-slate-50 border-slate-200 text-slate-900 placeholder:text-slate-400 focus:border-brand-primary" required />
+                      <label htmlFor="email" className="text-sm font-medium text-slate-700">
+                        Email Address <span className="text-red-500">*</span>
+                      </label>
+                      <Input
+                        id="email"
+                        name="email"
+                        type="email"
+                        value={formData.email}
+                        onChange={handleChange}
+                        placeholder="john@company.com"
+                        className={`bg-slate-50 border-slate-200 text-slate-900 placeholder:text-slate-400 focus:border-brand-primary ${errors.email ? 'border-red-500' : ''}`}
+                      />
+                      {errors.email && <span className="text-xs text-red-500">{errors.email}</span>}
                     </div>
                   </div>
 
                   <div className="grid sm:grid-cols-2 gap-6">
                     <div className="space-y-2">
                       <label htmlFor="company" className="text-sm font-medium text-slate-700">Company Name</label>
-                      <Input id="company" name="company" value={formData.company} onChange={handleChange} placeholder="Your Company" className="bg-slate-50 border-slate-200 text-slate-900 placeholder:text-slate-400 focus:border-brand-primary" />
+                      <Input
+                        id="company"
+                        name="company"
+                        value={formData.company}
+                        onChange={handleChange}
+                        placeholder="Your Company"
+                        className="bg-slate-50 border-slate-200 text-slate-900 placeholder:text-slate-400 focus:border-brand-primary"
+                      />
                     </div>
                     <div className="space-y-2">
                       <label htmlFor="phone" className="text-sm font-medium text-slate-700">Phone Number</label>
-                      <Input id="phone" name="phone" type="tel" value={formData.phone} onChange={handleChange} placeholder="+1 (555) 000-0000" className="bg-slate-50 border-slate-200 text-slate-900 placeholder:text-slate-400 focus:border-brand-primary" />
+                      <Input
+                        id="phone"
+                        name="phone"
+                        type="tel"
+                        value={formData.phone}
+                        onChange={handleChange}
+                        placeholder="+1 (555) 000-0000"
+                        className="bg-slate-50 border-slate-200 text-slate-900 placeholder:text-slate-400 focus:border-brand-primary"
+                      />
                     </div>
                   </div>
 
                   <div className="space-y-2">
-                    <label htmlFor="message" className="text-sm font-medium text-slate-700">Message</label>
-                    <Textarea id="message" name="message" value={formData.message} onChange={handleChange} placeholder="How can we help you?" className="min-h-[150px] bg-slate-50 border-slate-200 text-slate-900 placeholder:text-slate-400 focus:border-brand-primary" required />
+                    <label htmlFor="message" className="text-sm font-medium text-slate-700">
+                      Message <span className="text-red-500">*</span>
+                    </label>
+                    <Textarea
+                      id="message"
+                      name="message"
+                      value={formData.message}
+                      onChange={handleChange}
+                      placeholder="How can we help you?"
+                      className={`min-h-[150px] bg-slate-50 border-slate-200 text-slate-900 placeholder:text-slate-400 focus:border-brand-primary ${errors.message ? 'border-red-500' : ''}`}
+                    />
+                    {errors.message && <span className="text-xs text-red-500">{errors.message}</span>}
                   </div>
 
-                  <Button type="submit" className="w-full bg-brand-primary hover:bg-orange-600 text-white py-6 text-lg group">
-                    Send Message
-                    <Send className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
+                  <Button
+                    type="submit"
+                    className="w-full bg-brand-primary hover:bg-orange-600 text-white py-6 text-lg group"
+                    disabled={isSubmitting}
+                  >
+                    {isSubmitting ? (
+                      <>
+                        <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+                        Sending...
+                      </>
+                    ) : (
+                      <>
+                        Send Message
+                        <Send className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
+                      </>
+                    )}
                   </Button>
                 </form>
               </motion.div>

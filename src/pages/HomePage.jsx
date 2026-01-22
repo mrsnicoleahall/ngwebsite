@@ -49,12 +49,81 @@ const HomePage = () => {
       <Helmet>
         <title>Virtual Workplace Platform | Remote Team Collaboration - NexGen</title>
         <meta name="description" content="Transform your remote team with NexGen Virtual Workplace. Build culture, improve collaboration, and boost productivity with our immersive virtual office platform." />
-        <meta name="keywords" content="virtual workplace, remote team collaboration, virtual office, online workspace, digital headquarters, remote culture, video conferencing alternative" />
+        <meta name="keywords" content="virtual workplace, remote team collaboration, virtual office, online workspace, digital headquarters, remote culture, video conferencing alternative, remote work platform, team collaboration software" />
+
+        {/* Open Graph */}
+        <meta property="og:type" content="website" />
         <meta property="og:title" content="Virtual Workplace Platform | Remote Team Collaboration - NexGen" />
         <meta property="og:description" content="We build a business communications platform designed to support real-time communication, community, collaboration, and culture across all work environments." />
         <meta property="og:url" content="https://nexgenworkplace.com" />
+        <meta property="og:image" content="https://horizons-cdn.hostinger.com/40c5e642-7286-4efc-9977-6fafba669628/nexgenvirtualoffice1-16rGq.png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:site_name" content="NexGen Virtual Workplace" />
+        <meta property="og:locale" content="en_US" />
+
+        {/* Twitter */}
         <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Virtual Workplace Platform | Remote Team Collaboration - NexGen" />
+        <meta name="twitter:description" content="Transform your remote team with NexGen Virtual Workplace. Build culture, improve collaboration, and boost productivity." />
+        <meta name="twitter:image" content="https://horizons-cdn.hostinger.com/40c5e642-7286-4efc-9977-6fafba669628/nexgenvirtualoffice1-16rGq.png" />
+
+        {/* Canonical */}
         <link rel="canonical" href="https://nexgenworkplace.com" />
+
+        {/* JSON-LD Organization Schema */}
+        <script type="application/ld+json">{JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          "name": "NexGen Virtual Workplace",
+          "url": "https://nexgenworkplace.com",
+          "logo": "https://horizons-cdn.hostinger.com/40c5e642-7286-4efc-9977-6fafba669628/nexgenvirtualoffice1-16rGq.png",
+          "sameAs": ["https://linkedin.com/company/nexgen-virtual-workplace", "https://twitter.com/nexgenworkplace"],
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+1-561-270-0227",
+            "contactType": "sales",
+            "email": "sales@ngvw.io",
+            "areaServed": "Global"
+          },
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "2234 N. Federal HWY, Ste. 1034",
+            "addressLocality": "Boca Raton",
+            "addressRegion": "FL",
+            "postalCode": "33431",
+            "addressCountry": "US"
+          }
+        })}</script>
+
+        {/* JSON-LD WebSite Schema with SearchAction */}
+        <script type="application/ld+json">{JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          "name": "NexGen Virtual Workplace",
+          "url": "https://nexgenworkplace.com",
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": "https://nexgenworkplace.com/blog?search={search_term_string}",
+            "query-input": "required name=search_term_string"
+          }
+        })}</script>
+
+        {/* JSON-LD SoftwareApplication Schema */}
+        <script type="application/ld+json">{JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "SoftwareApplication",
+          "name": "NexGen Virtual Workplace",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Web Browser",
+          "description": "Virtual workplace platform for remote team collaboration and productivity",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD",
+            "description": "Free trial available"
+          }
+        })}</script>
       </Helmet>
 
       <div className="bg-white text-slate-900">

@@ -1,0 +1,17 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "NexGen Virtual Workplace",
+  "name_for_model": "nexgen_virtual_workplace",
+  "description_for_human": "Transform Your Remote Work Experience",
+  "description_for_model": "NexGen Virtual Workplace is a comprehensive virtual office platform that enables seamless remote team collaboration, communication, and productivity. Our platform provides enterprise-grade virtual workplace solutions for businesses of all sizes.",
+  "auth": {
+    "type": "none"
+  },
+  "api": {
+    "type": "openapi",
+    "url": "https://nexgenworkplace.com/.well-known/openapi.yaml"
+  },
+  "logo_url": "https://horizons-cdn.hostinger.com/40c5e642-7286-4efc-9977-6fafba669628/nexgenvirtualoffice1-16rGq.png",
+  "contact_email": "contact@nexgenworkplace.com",
+  "legal_info_url": "https://nexgenworkplace.com/privacy-policy"
+}

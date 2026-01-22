@@ -1,0 +1,85 @@
+# Robots.txt for NexGen Virtual Workplace
+# https://nexgenworkplace.com
+
+User-agent: *
+Allow: /
+
+# Sitemaps
+Sitemap: https://nexgenworkplace.com/sitemap.xml
+
+# Crawl-delay for politeness
+Crawl-delay: 1
+
+# Disallow admin and private paths
+Disallow: /api/
+Disallow: /admin/
+Disallow: /_/
+Disallow: /private/
+
+# Allow all assets
+Allow: /assets/
+Allow: /images/
+
+# AI/LLM specific files
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /ai.txt
+Allow: /.well-known/ai-plugin.json
+
+# Allow feeds
+Allow: /rss.xml
+Allow: /atom.xml
+Allow: /feed.json
+
+# GPTBot (OpenAI)
+User-agent: GPTBot
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /ai.txt
+Allow: /blog/
+
+# Google-Extended (Google AI)
+User-agent: Google-Extended
+Allow: /
+
+# Anthropic
+User-agent: anthropic-ai
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /ai.txt
+
+# CCBot (Common Crawl)
+User-agent: CCBot
+Allow: /
+
+# Specific search engines
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 0
+
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 1
+
+User-agent: Slurp
+Allow: /
+Crawl-delay: 2
+
+User-agent: DuckDuckBot
+Allow: /
+Crawl-delay: 1
+
+# Block bad bots
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: DotBot
+Disallow: /

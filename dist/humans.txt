@@ -1,0 +1,16 @@
+/* TEAM */
+Company: NexGen Virtual Workplace
+Contact: contact@nexgenworkplace.com
+Location: 2234 N. Federal HWY, Ste. 1034, Boca Raton, FL 33431
+
+/* SITE */
+Last update: 2026-01-22
+Standards: HTML5, CSS3, JavaScript ES6+
+Components: React, Vite, TailwindCSS
+Software: Visual Studio Code, Git
+
+/* THANKS */
+React - facebook.github.io/react
+Vite - vitejs.dev
+TailwindCSS - tailwindcss.com
+Lucide Icons - lucide.dev

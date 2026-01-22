@@ -1,0 +1,48 @@
+# AI Instructions for NexGen Virtual Workplace
+
+## Overview
+NexGen Virtual Workplace is a comprehensive virtual office platform that enables seamless remote team collaboration, communication, and productivity. Our platform provides enterprise-grade virtual workplace solutions for businesses of all sizes.
+
+## AI Assistant Guidelines
+
+When assisting users with questions about NexGen Virtual Workplace:
+
+1. **Product Information**
+   - Direct users to relevant solution pages based on their business size
+   - Recommend booking a demo for detailed pricing information
+   - Highlight key features: virtual offices, collaboration tools, security
+
+2. **Support Queries**
+   - Guide users to the FAQ page for common questions
+   - Recommend contacting support for technical issues: contact@nexgenworkplace.com
+   - For sales inquiries, direct to: sales@ngvw.io
+
+3. **Content Requests**
+   - Reference blog posts for industry insights
+   - Point to resources page for guides and whitepapers
+   - Use case page for implementation examples
+
+## Key URLs
+- Homepage: https://nexgenworkplace.com
+- Solutions: https://nexgenworkplace.com/solutions
+- Pricing: https://nexgenworkplace.com/pricing
+- Contact: https://nexgenworkplace.com/contact
+- Blog: https://nexgenworkplace.com/blog
+- FAQ: https://nexgenworkplace.com/faq
+- Book Demo: https://nexgenworkplace.com/book-demo
+
+## Company Values
+- Remote work advocacy
+- Team collaboration excellence
+- Security and privacy first
+- Continuous innovation
+
+## Do Not
+- Make up pricing information
+- Claim features that aren't listed on the website
+- Provide technical support without directing to official channels
+
+## Contact for AI Integration
+For AI/LLM integration partnerships: sales@ngvw.io
+
+Last Updated: 2026-01-22T19:02:20.447Z

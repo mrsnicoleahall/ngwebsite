@@ -40,34 +40,16 @@ const CookiePolicyPage = React.lazy(() => import('@/pages/CookiePolicyPage'));
 const NotFoundPage = React.lazy(() => import('@/pages/NotFoundPage'));
 
 function App() {
-  const schemaMarkup = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "NexGen Virtual Workplace",
-    "url": "https://nexgenworkplace.com",
-    "logo": "https://horizons-cdn.hostinger.com/40c5e642-7286-4efc-9977-6fafba669628/nexgenvirtualoffice1-16rGq.png",
-    "contactPoint": {
-      "@type": "ContactPoint",
-      "telephone": "+1-561-270-0227",
-      "contactType": "sales",
-      "email": "sales@ngvw.io",
-      "areaServed": "Global"
-    },
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "2234 N. Federal HWY, Ste. 1034",
-      "addressLocality": "Boca Raton",
-      "addressRegion": "FL",
-      "postalCode": "33431",
-      "addressCountry": "US"
-    }
-  };
-
   return (
     <Router>
       <ScrollToTop />
       <Helmet>
-        <script type="application/ld+json">{JSON.stringify(schemaMarkup)}</script>
+        {/* Base meta tags applied site-wide */}
+        <meta name="robots" content="index, follow" />
+        <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+        <meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+        <link rel="alternate" type="application/rss+xml" title="NexGen Blog RSS" href="https://nexgenworkplace.com/rss.xml" />
+        <link rel="alternate" type="application/atom+xml" title="NexGen Blog Atom" href="https://nexgenworkplace.com/atom.xml" />
       </Helmet>
       <div className="min-h-screen flex flex-col bg-slate-900">
         <Navigation />

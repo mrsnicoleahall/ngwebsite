@@ -46,9 +46,48 @@ const BlogPage = () => {
   return (
     <>
       <Helmet>
-        <title>Blog - Remote Work Insights | NexGen Virtual Workplace</title>
+        <title>Blog - Remote Work Insights & Virtual Workplace Tips | NexGen</title>
         <meta name="description" content="Stay updated with the latest insights on virtual workplaces, remote work trends, productivity tips, and business growth strategies from NexGen experts." />
-        <meta name="keywords" content="remote work blog, virtual office tips, workplace trends, productivity insights, business growth strategies" />
+        <meta name="keywords" content="remote work blog, virtual office tips, workplace trends, productivity insights, business growth strategies, remote collaboration, team management" />
+
+        {/* Open Graph */}
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="Blog - Remote Work Insights | NexGen Virtual Workplace" />
+        <meta property="og:description" content="Stay updated with the latest insights on virtual workplaces, remote work trends, productivity tips, and business growth strategies." />
+        <meta property="og:url" content="https://nexgenworkplace.com/blog" />
+        <meta property="og:image" content="https://horizons-cdn.hostinger.com/40c5e642-7286-4efc-9977-6fafba669628/nexgenvirtualoffice1-16rGq.png" />
+        <meta property="og:site_name" content="NexGen Virtual Workplace" />
+
+        {/* Twitter */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Blog - Remote Work Insights | NexGen" />
+        <meta name="twitter:description" content="Latest insights on virtual workplaces, remote work trends, and productivity tips." />
+        <meta name="twitter:image" content="https://horizons-cdn.hostinger.com/40c5e642-7286-4efc-9977-6fafba669628/nexgenvirtualoffice1-16rGq.png" />
+
+        {/* Canonical */}
+        <link rel="canonical" href="https://nexgenworkplace.com/blog" />
+
+        {/* RSS/Atom Feeds */}
+        <link rel="alternate" type="application/rss+xml" title="NexGen Blog RSS" href="https://nexgenworkplace.com/rss.xml" />
+        <link rel="alternate" type="application/atom+xml" title="NexGen Blog Atom" href="https://nexgenworkplace.com/atom.xml" />
+        <link rel="alternate" type="application/json" title="NexGen Blog JSON Feed" href="https://nexgenworkplace.com/feed.json" />
+
+        {/* JSON-LD Blog Schema */}
+        <script type="application/ld+json">{JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Blog",
+          "name": "NexGen Virtual Workplace Blog",
+          "description": "Insights on remote work, virtual collaboration, and the future of work",
+          "url": "https://nexgenworkplace.com/blog",
+          "publisher": {
+            "@type": "Organization",
+            "name": "NexGen Virtual Workplace",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://horizons-cdn.hostinger.com/40c5e642-7286-4efc-9977-6fafba669628/nexgenvirtualoffice1-16rGq.png"
+            }
+          }
+        })}</script>
       </Helmet>
 
       <div className="bg-white">

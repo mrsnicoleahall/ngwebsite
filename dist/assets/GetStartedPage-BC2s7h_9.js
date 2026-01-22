@@ -1,0 +1,1 @@
+import{e as s,r as a,j as t,i as r}from"./index-H_i4WE6f.js";const i=()=>{const e=s();return a.useEffect(()=>{e("/book-demo",{replace:!0})},[e]),t.jsx("div",{className:"min-h-screen flex items-center justify-center bg-slate-50",children:t.jsx(r,{})})};export{i as default};

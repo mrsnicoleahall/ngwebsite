@@ -2,22 +2,22 @@
 import React, { useState } from 'react';
 import { Helmet } from 'react-helmet';
 import { motion } from 'framer-motion';
-import { 
-  Check, Calendar, Users, Building2, Mail, Phone, User, 
-  ArrowRight, Loader2, MessageSquare, Video, Star, Shield, 
-  Sparkles, Clock
+import {
+  Check, Calendar, Users, Building2, Mail, Phone, User,
+  ArrowRight, Loader2, MessageSquare, Video, Star, Shield,
+  Sparkles, Clock, CheckCircle, AlertCircle
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { useToast } from '@/components/ui/use-toast';
 import contactInfo from '@/config/contactInfo';
 import WaveBackground from '@/components/WaveBackground';
+import { submitDemoRequest } from '@/lib/api';
 
 const BookDemoPage = () => {
-  const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
-  
+  const [submitError, setSubmitError] = useState(null);
+
   // Default to step 1 (1-100)
   const [sliderStep, setSliderStep] = useState(1);
 
@@ -37,7 +37,8 @@ const BookDemoPage = () => {
     email: '',
     company: '',
     users: '1-100', // Default value from slider step 1
-    timeSlots: []
+    timeSlots: [],
+    website: '' // Honeypot field
   });
 
   const [errors, setErrors] = useState({});
@@ -58,6 +59,10 @@ const BookDemoPage = () => {
     if (errors[name]) {
       setErrors(prev => ({ ...prev, [name]: null }));
     }
+    // Clear submit error when user modifies form
+    if (submitError) {
+      setSubmitError(null);
+    }
   };
 
   const handleCheckboxChange = (slot) => {
@@ -69,6 +74,14 @@ const BookDemoPage = () => {
         return { ...prev, timeSlots: [...currentSlots, slot] };
       }
     });
+    // Clear time slots error
+    if (errors.timeSlots) {
+      setErrors(prev => ({ ...prev, timeSlots: null }));
+    }
+    // Clear submit error
+    if (submitError) {
+      setSubmitError(null);
+    }
   };
 
   // Specific handler for the slider
@@ -88,44 +101,59 @@ const BookDemoPage = () => {
 
   const validate = () => {
     const newErrors = {};
-    if (!formData.name) newErrors.name = "Name is required";
-    
-    if (!formData.phone) newErrors.phone = "Phone number is required";
-    else if (!/^[0-9-+() ]*$/.test(formData.phone)) newErrors.phone = "Invalid phone format";
-    
-    if (!formData.email) newErrors.email = "Email is required";
+    if (!formData.name.trim()) newErrors.name = "Name is required";
+
+    if (!formData.email.trim()) newErrors.email = "Work email is required";
     else if (!/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(formData.email)) newErrors.email = "Invalid email address";
-    
-    if (!formData.company) newErrors.company = "Company name is required";
+
+    if (!formData.company.trim()) newErrors.company = "Company name is required";
     if (!formData.users) newErrors.users = "Number of users is required";
-    
+    if (!formData.timeSlots || formData.timeSlots.length === 0) newErrors.timeSlots = "Please select at least one preferred time";
+
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
 
   const onSubmit = async (e) => {
     e.preventDefault();
+
+    // Honeypot check - if filled, silently "succeed"
+    if (formData.website) {
+      setSubmitted(true);
+      return;
+    }
+
     if (!validate()) return;
 
     setIsSubmitting(true);
-    // Simulate API call
-    await new Promise((resolve) => setTimeout(resolve, 1500));
-    setIsSubmitting(false);
-    setSubmitted(true);
-    toast({
-      title: "Demo Request Received!",
-      description: `We'll prepare a demo for ${formData.users} users.`,
-      variant: "default",
-    });
-    setFormData({
-      name: '',
-      phone: '',
-      email: '',
-      company: '',
-      users: '1-100', // Reset to default slider value
-      timeSlots: []
-    });
-    setSliderStep(1); // Reset slider to step 1
+    setSubmitError(null);
+
+    try {
+      await submitDemoRequest({
+        fullName: formData.name,
+        workEmail: formData.email,
+        phoneNumber: formData.phone,
+        companyName: formData.company,
+        numberOfUsers: formData.users,
+        preferredDemoTime: formData.timeSlots,
+      });
+
+      setSubmitted(true);
+      setFormData({
+        name: '',
+        phone: '',
+        email: '',
+        company: '',
+        users: '1-100',
+        timeSlots: [],
+        website: ''
+      });
+      setSliderStep(1);
+    } catch (error) {
+      setSubmitError(error.message || 'Something went wrong. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const fadeInUp = {
@@ -296,11 +324,31 @@ const BookDemoPage = () => {
                   </div>
                   
                   <div className="p-8 md:p-10">
+                    {/* Error Message */}
+                    {submitError && (
+                      <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg flex items-start gap-3">
+                        <AlertCircle className="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5" />
+                        <p className="text-red-800 text-sm">{submitError}</p>
+                      </div>
+                    )}
+
                     <form onSubmit={onSubmit} className="space-y-6">
+                      {/* Honeypot field - hidden from users */}
+                      <input
+                        type="text"
+                        name="website"
+                        value={formData.website}
+                        onChange={handleInputChange}
+                        className="absolute -left-[9999px] opacity-0 pointer-events-none"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        aria-hidden="true"
+                      />
+
                       <div className="grid md:grid-cols-2 gap-6">
                         <div className="space-y-2">
                           <label className="text-sm font-semibold text-slate-700 flex items-center gap-2">
-                            <User className="w-4 h-4 text-slate-400" /> Full Name
+                            <User className="w-4 h-4 text-slate-400" /> Full Name <span className="text-red-500">*</span>
                           </label>
                           <Input 
                             name="name"
@@ -330,7 +378,7 @@ const BookDemoPage = () => {
                       <div className="grid md:grid-cols-2 gap-6">
                         <div className="space-y-2">
                           <label className="text-sm font-semibold text-slate-700 flex items-center gap-2">
-                            <Mail className="w-4 h-4 text-slate-400" /> Work Email
+                            <Mail className="w-4 h-4 text-slate-400" /> Work Email <span className="text-red-500">*</span>
                           </label>
                           <Input 
                             name="email"
@@ -345,7 +393,7 @@ const BookDemoPage = () => {
 
                         <div className="space-y-2">
                           <label className="text-sm font-semibold text-slate-700 flex items-center gap-2">
-                            <Building2 className="w-4 h-4 text-slate-400" /> Company Name
+                            <Building2 className="w-4 h-4 text-slate-400" /> Company Name <span className="text-red-500">*</span>
                           </label>
                           <Input 
                             name="company"
@@ -360,7 +408,7 @@ const BookDemoPage = () => {
 
                       <div className="space-y-4">
                         <label className="text-sm font-semibold text-slate-700 flex items-center gap-2">
-                          <Users className="w-4 h-4 text-slate-400" /> Number of Users
+                          <Users className="w-4 h-4 text-slate-400" /> Number of Users <span className="text-red-500">*</span>
                         </label>
 
                         <div className="bg-slate-50 p-6 rounded-xl border border-slate-200 transition-all hover:border-slate-300">
@@ -413,16 +461,19 @@ const BookDemoPage = () => {
 
                       <div className="space-y-4 pt-4 border-t border-slate-100">
                         <label className="text-sm font-semibold text-slate-700 flex items-center gap-2">
-                          <Clock className="w-4 h-4 text-slate-400" /> Preferred Demo Time (Select all that apply)
+                          <Clock className="w-4 h-4 text-slate-400" /> Preferred Demo Time <span className="text-red-500">*</span>
+                          <span className="text-slate-400 font-normal">(Select all that apply)</span>
                         </label>
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                           {timeSlots.map((slot) => (
-                            <label 
-                              key={slot} 
+                            <label
+                              key={slot}
                               className={`relative flex cursor-pointer rounded-xl border p-3 transition-all duration-200 ${
-                                formData.timeSlots.includes(slot) 
-                                  ? "bg-brand-primary/5 border-brand-primary text-brand-primary shadow-sm" 
-                                  : "bg-white border-slate-200 hover:bg-slate-50 text-slate-600"
+                                formData.timeSlots.includes(slot)
+                                  ? "bg-brand-primary/5 border-brand-primary text-brand-primary shadow-sm"
+                                  : errors.timeSlots
+                                    ? "bg-white border-red-300 hover:bg-slate-50 text-slate-600"
+                                    : "bg-white border-slate-200 hover:bg-slate-50 text-slate-600"
                               }`}
                             >
                               <div className="flex items-center gap-3">
@@ -442,6 +493,7 @@ const BookDemoPage = () => {
                             </label>
                           ))}
                         </div>
+                        {errors.timeSlots && <span className="text-xs text-red-500 font-medium">{errors.timeSlots}</span>}
                       </div>
 
                       <Button 

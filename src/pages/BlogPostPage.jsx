@@ -7,7 +7,10 @@ import { Calendar, User, ArrowLeft, Tag, Share2, Clock, ChevronRight, ChevronLef
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/components/ui/use-toast';
 import { blogPosts } from '@/data/blogPosts';
+import { getBlogPostSchema, getBreadcrumbSchema } from '@/lib/seo';
 import NotFoundPage from './NotFoundPage';
+
+const SITE_URL = 'https://nexgenworkplace.com';
 
 const BlogPostPage = () => {
   const { slug } = useParams();
@@ -24,6 +27,14 @@ const BlogPostPage = () => {
   const prevPost = postIndex > 0 ? blogPosts[postIndex - 1] : null;
   const nextPost = postIndex < blogPosts.length - 1 ? blogPosts[postIndex + 1] : null;
 
+  // Generate structured data
+  const blogPostSchema = getBlogPostSchema(post);
+  const breadcrumbSchema = getBreadcrumbSchema([
+    { name: 'Home', url: '/' },
+    { name: 'Blog', url: '/blog' },
+    { name: post.title }
+  ]);
+
   const handleShare = () => {
     navigator.clipboard.writeText(window.location.href);
     toast({
@@ -32,11 +43,50 @@ const BlogPostPage = () => {
     });
   };
 
+  // Use post-specific meta or fallback to defaults
+  const metaTitle = post.metaTitle || post.title;
+  const metaDescription = post.metaDescription || post.excerpt;
+  const ogTitle = post.ogTitle || post.title;
+  const ogDescription = post.ogDescription || post.excerpt;
+  const ogImage = post.ogImage || post.image;
+  const twitterTitle = post.twitterTitle || post.title;
+  const twitterDescription = post.twitterDescription || post.excerpt;
+  const twitterImage = post.twitterImage || post.image;
+
   return (
     <>
       <Helmet>
-        <title>{post.title} - NexGen Workplace Blog</title>
-        <meta name="description" content={post.excerpt} />
+        <title>{metaTitle} | NexGen Virtual Workplace Blog</title>
+        <meta name="description" content={metaDescription} />
+        <meta name="keywords" content={post.tags?.join(', ')} />
+        <meta name="author" content={post.author} />
+        <meta name="article:published_time" content={post.date} />
+        <meta name="article:modified_time" content={post.updatedAt || post.date} />
+        <meta name="article:section" content={post.category} />
+        {post.tags?.map(tag => <meta key={tag} name="article:tag" content={tag} />)}
+
+        {/* Open Graph */}
+        <meta property="og:type" content="article" />
+        <meta property="og:title" content={ogTitle} />
+        <meta property="og:description" content={ogDescription} />
+        <meta property="og:url" content={`${SITE_URL}/blog/${post.slug}`} />
+        <meta property="og:image" content={ogImage} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:site_name" content="NexGen Virtual Workplace" />
+
+        {/* Twitter */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={twitterTitle} />
+        <meta name="twitter:description" content={twitterDescription} />
+        <meta name="twitter:image" content={twitterImage} />
+
+        {/* Canonical */}
+        <link rel="canonical" href={`${SITE_URL}/blog/${post.slug}`} />
+
+        {/* JSON-LD Structured Data */}
+        <script type="application/ld+json">{JSON.stringify(blogPostSchema)}</script>
+        <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
       </Helmet>
 
       <div className="min-h-screen bg-white pb-20">
