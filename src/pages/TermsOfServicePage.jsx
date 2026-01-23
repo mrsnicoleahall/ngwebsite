@@ -48,8 +48,6 @@ const TermsOfServicePage = () => {
       <div className="bg-slate-50 min-h-screen font-sans">
         {/* Hero Section */}
         <section className="relative py-20 lg:py-28 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 overflow-hidden">
-          <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85')] bg-cover bg-center opacity-10 mix-blend-overlay" />
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-900/50 to-transparent" />
           
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
             <motion.div

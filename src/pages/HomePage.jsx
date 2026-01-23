@@ -180,7 +180,6 @@ const HomePage = () => {
                     loading="eager"
                     className="w-full h-auto object-cover transform hover:scale-105 transition-transform duration-700"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-tr from-brand-primary/10 to-transparent mix-blend-multiply"></div>
                 </div>
                 {/* Decorative blobs behind image - contained within parent */}
                 {/* Decorative elements removed for performance */}

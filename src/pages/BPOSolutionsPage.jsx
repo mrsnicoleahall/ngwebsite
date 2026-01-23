@@ -49,7 +49,6 @@ const BPOSolutionsPage = () => {
               className="w-full h-full object-cover"
             />
             <div className="absolute inset-0 bg-white/90 bg-gradient-to-t from-white via-white/80 to-white/60" />
-            <div className="absolute inset-0 bg-gradient-to-br from-brand-tertiary/10 via-transparent to-purple-400/10 mix-blend-overlay" />
           </div>
 
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">

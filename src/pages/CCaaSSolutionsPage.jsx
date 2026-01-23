@@ -158,7 +158,6 @@ const CCaaSSolutionsPage = () => {
 
         {/* Task 3: Real-Time KPIs (Dual State) */}
         <section className="py-24 bg-slate-900 text-white relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-brand-accent/5 to-cyan-400/5"></div>
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <motion.div initial="hidden" whileInView="visible" viewport={{
             once: true
