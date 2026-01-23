@@ -1,10 +1,17 @@
 
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Facebook, Twitter, Linkedin, Instagram, Mail, Phone, MapPin } from 'lucide-react';
+import { Facebook, Twitter, Linkedin, Instagram, Mail, Phone, MapPin, Apple } from 'lucide-react';
 import contactInfo from '@/config/contactInfo';
 
 const Footer = () => {
+  const socialLinks = [
+    { name: 'LinkedIn', href: 'https://www.linkedin.com/company/nexgenvirtualoffice/', icon: Linkedin },
+    { name: 'Twitter', href: 'https://x.com/nexgenvo', icon: Twitter },
+    { name: 'Facebook', href: 'https://www.facebook.com/nexgenvirtualoffice', icon: Facebook },
+    { name: 'Instagram', href: 'https://www.instagram.com/nexgenvo', icon: Instagram },
+  ];
+
   return (
     <footer className="bg-slate-50 border-t border-slate-200 pt-16 pb-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -15,24 +22,36 @@ const Footer = () => {
               <img src="https://horizons-cdn.hostinger.com/40c5e642-7286-4efc-9977-6fafba669628/nexgenlonglogo-oCMyI.png" alt="NexGen Virtual Workplace Logo" className="h-10 w-auto" />
             </Link>
             <p className="text-slate-600 mb-6">We build workplaces that cultivate real-time communication, community, collaboration, and culture for all work environments. Work from anywhere, grow everywhere with NexGen Virtual Workplace.</p>
-            <div className="flex space-x-4">
-              <a href="#" className="text-slate-500 hover:text-brand-primary transition-colors">
-                <Facebook className="h-5 w-5" />
-                <span className="sr-only">Facebook</span>
-              </a>
-              <a href="#" className="text-slate-500 hover:text-brand-primary transition-colors">
-                <Twitter className="h-5 w-5" />
-                <span className="sr-only">Twitter</span>
-              </a>
-              <a href="#" className="text-slate-500 hover:text-brand-primary transition-colors">
-                <Linkedin className="h-5 w-5" />
-                <span className="sr-only">LinkedIn</span>
-              </a>
-              <a href="#" className="text-slate-500 hover:text-brand-primary transition-colors">
-                <Instagram className="h-5 w-5" />
-                <span className="sr-only">Instagram</span>
-              </a>
+
+            {/* Social Links */}
+            <div className="flex space-x-4 mb-6">
+              {socialLinks.map((social) => (
+                <a
+                  key={social.name}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-slate-500 hover:text-brand-primary transition-colors"
+                >
+                  <social.icon className="h-5 w-5" />
+                  <span className="sr-only">{social.name}</span>
+                </a>
+              ))}
             </div>
+
+            {/* App Store Badge */}
+            <a
+              href="https://apps.apple.com/us/app/nexgen-virtual-workplace/id6753282110"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-slate-900 text-white rounded-lg hover:bg-slate-800 transition-colors"
+            >
+              <Apple className="h-5 w-5" />
+              <div className="text-left">
+                <div className="text-[10px] leading-tight">Download on the</div>
+                <div className="text-sm font-semibold leading-tight">App Store</div>
+              </div>
+            </a>
           </div>
 
           {/* Quick Links */}

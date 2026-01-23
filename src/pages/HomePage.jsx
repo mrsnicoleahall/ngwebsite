@@ -167,24 +167,24 @@ const HomePage = () => {
                 </div>
               </motion.div>
 
-              <motion.div 
-                initial={{ opacity: 0, x: 50 }} 
-                animate={{ opacity: 1, x: 0 }} 
-                transition={{ duration: 0.6, delay: 0.2 }} 
-                className="relative hidden lg:block"
+              <motion.div
+                initial={{ opacity: 0, x: 50 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.6, delay: 0.2 }}
+                className="relative hidden lg:block overflow-hidden"
               >
                 <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-slate-200 bg-white">
-                  <img 
-                    alt="Modern workplace with professionals collaborating" 
-                    src="https://horizons-cdn.hostinger.com/40c5e642-7286-4efc-9977-6fafba669628/screenshot-at-jan-16-09-34-20-QZEpP.png" 
-                    loading="eager" 
+                  <img
+                    alt="Modern workplace with professionals collaborating"
+                    src="https://horizons-cdn.hostinger.com/40c5e642-7286-4efc-9977-6fafba669628/screenshot-at-jan-16-09-34-20-QZEpP.png"
+                    loading="eager"
                     className="w-full h-auto object-cover transform hover:scale-105 transition-transform duration-700"
                   />
                   <div className="absolute inset-0 bg-gradient-to-tr from-brand-primary/10 to-transparent mix-blend-multiply"></div>
                 </div>
-                {/* Decorative blobs behind image */}
-                <div className="absolute -bottom-10 -right-10 w-64 h-64 bg-brand-primary/10 rounded-full blur-3xl -z-10" />
-                <div className="absolute -top-10 -left-10 w-64 h-64 bg-brand-accent/10 rounded-full blur-3xl -z-10" />
+                {/* Decorative blobs behind image - contained within parent */}
+                <div className="absolute bottom-0 right-0 w-64 h-64 bg-brand-primary/10 rounded-full blur-3xl -z-10 translate-x-10 translate-y-10" />
+                <div className="absolute top-0 left-0 w-64 h-64 bg-brand-accent/10 rounded-full blur-3xl -z-10 -translate-x-10 -translate-y-10" />
               </motion.div>
             </div>
           </div>

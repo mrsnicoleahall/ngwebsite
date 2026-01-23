@@ -120,16 +120,11 @@ const WebexSolutionsPage = () => {
                 Seamlessly integrate with Cisco Webex for enhanced video conferencing and collaboration capabilities. Transform meetings into persistent workspaces.
               </motion.p>
 
-              <motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-4">
+              <motion.div variants={itemVariants}>
                 <Link to="/book-demo">
                   <Button size="lg" className="bg-gradient-to-r from-brand-warm to-amber-400 hover:from-brand-warm/90 hover:to-amber-500 text-white h-16 px-10 text-xl rounded-xl shadow-xl shadow-brand-warm/25 transition-all hover:scale-105 border-none">
                     Book A Tour!
                     <ArrowRight className="ml-3 h-6 w-6" />
-                  </Button>
-                </Link>
-                <Link to="/solutions">
-                  <Button size="lg" variant="outline" className="border-white/30 text-white hover:bg-white/10 h-16 px-10 text-xl rounded-xl backdrop-blur-sm">
-                    View All Solutions
                   </Button>
                 </Link>
               </motion.div>

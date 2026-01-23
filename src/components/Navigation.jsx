@@ -77,7 +77,7 @@ const Navigation = () => {
                   </button>
                   <div className="absolute left-0 mt-2 w-64 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform translate-y-2 group-hover:translate-y-0 z-50">
                     <div className="bg-white rounded-xl border border-slate-200 shadow-xl overflow-hidden py-2 ring-1 ring-slate-900/5">
-                      {item.items.map((subItem, idx) => (
+                      {item.items.map((subItem) => (
                         <React.Fragment key={subItem.path}>
                           {subItem.isViewAll && (
                             <div className="border-t border-slate-100 my-1" />

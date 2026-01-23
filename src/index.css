@@ -71,8 +71,33 @@
   * {
     @apply border-border;
   }
+
+  /* Prevent horizontal overflow on mobile */
+  html, body {
+    overflow-x: hidden;
+    width: 100%;
+    position: relative;
+  }
+
   body {
     @apply bg-background text-foreground;
+  }
+
+  /* Improve scroll performance and prevent flickering on mobile */
+  @media (max-width: 768px) {
+    .motion-reduce,
+    [data-framer-motion] {
+      animation: none !important;
+      transition: none !important;
+    }
+
+    /* Force GPU compositing for smoother scrolling */
+    section {
+      transform: translateZ(0);
+      -webkit-transform: translateZ(0);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
   }
 }
 

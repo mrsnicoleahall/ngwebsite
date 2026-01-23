@@ -84,7 +84,7 @@ const EnterpriseSolutionsPage = () => {
                 className="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight tracking-tight drop-shadow-2xl"
               >
                 Unite Your Hybrid & <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-secondary to-blue-500">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400">
                    In-Office Workforce
                 </span>
               </motion.h1>

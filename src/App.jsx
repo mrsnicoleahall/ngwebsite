@@ -40,6 +40,10 @@ const TermsOfUsePage = React.lazy(() => import('@/pages/TermsOfUsePage'));
 const CookiePolicyPage = React.lazy(() => import('@/pages/CookiePolicyPage'));
 const NotFoundPage = React.lazy(() => import('@/pages/NotFoundPage'));
 
+// Landing Page Templates
+const LandingPage = React.lazy(() => import('@/pages/LandingPage'));
+const WebinarLandingPage = React.lazy(() => import('@/pages/WebinarLandingPage'));
+
 function App() {
   return (
     <Router>
@@ -52,7 +56,7 @@ function App() {
         <link rel="alternate" type="application/rss+xml" title="NexGen Blog RSS" href="https://nexgenworkplace.com/rss.xml" />
         <link rel="alternate" type="application/atom+xml" title="NexGen Blog Atom" href="https://nexgenworkplace.com/atom.xml" />
       </Helmet>
-      <div className="min-h-screen flex flex-col bg-slate-900">
+      <div className="min-h-screen flex flex-col bg-slate-900 overflow-x-hidden">
         <Navigation />
         <main className="flex-grow">
           <Suspense fallback={<LoadingSpinner />}>
@@ -87,7 +91,11 @@ function App() {
               <Route path="/terms-of-service" element={<TermsOfServicePage />} />
               <Route path="/terms-of-use" element={<TermsOfUsePage />} />
               <Route path="/cookie-policy" element={<CookiePolicyPage />} />
-              
+
+              {/* Landing Page Templates */}
+              <Route path="/lp" element={<LandingPage />} />
+              <Route path="/lp-webinar" element={<WebinarLandingPage />} />
+
               {/* 404 Route - Must be last */}
               <Route path="/404" element={<NotFoundPage />} />
               <Route path="*" element={<NotFoundPage />} />
