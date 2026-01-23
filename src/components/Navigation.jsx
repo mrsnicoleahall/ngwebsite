@@ -21,15 +21,17 @@ const Navigation = () => {
   const navItems = [
     { name: 'Home', path: '/' },
     { name: 'About', path: '/about' },
-    { 
-      name: 'Solutions', 
+    {
+      name: 'Solutions',
       path: '/solutions',
       isDropdown: true,
       items: [
         { name: 'Small and Medium-Sized Businesses', path: '/smb-solutions' },
         { name: 'Enterprise', path: '/enterprise-solutions' },
         { name: 'BPO Solutions', path: '/bpo-solutions' },
-        { name: 'CCaaS Solutions', path: '/ccaas-solutions' }
+        { name: 'CCaaS Solutions', path: '/ccaas-solutions' },
+        { name: 'Webex Integration', path: '/webex-solutions' },
+        { name: 'View All Solutions', path: '/solutions', isViewAll: true }
       ]
     },
     { name: 'Pricing', path: '/pricing' },
@@ -75,14 +77,23 @@ const Navigation = () => {
                   </button>
                   <div className="absolute left-0 mt-2 w-64 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform translate-y-2 group-hover:translate-y-0 z-50">
                     <div className="bg-white rounded-xl border border-slate-200 shadow-xl overflow-hidden py-2 ring-1 ring-slate-900/5">
-                      {item.items.map((subItem) => (
-                        <Link
-                          key={subItem.path}
-                          to={subItem.path}
-                          className="block px-4 py-3 text-sm text-slate-600 hover:bg-slate-50 hover:text-brand-primary transition-colors"
-                        >
-                          {subItem.name}
-                        </Link>
+                      {item.items.map((subItem, idx) => (
+                        <React.Fragment key={subItem.path}>
+                          {subItem.isViewAll && (
+                            <div className="border-t border-slate-100 my-1" />
+                          )}
+                          <Link
+                            to={subItem.path}
+                            className={`block px-4 py-3 text-sm transition-colors ${
+                              subItem.isViewAll
+                                ? 'text-brand-primary font-semibold hover:bg-brand-primary/10 flex items-center gap-2'
+                                : 'text-slate-600 hover:bg-slate-50 hover:text-brand-primary'
+                            }`}
+                          >
+                            {subItem.name}
+                            {subItem.isViewAll && <ArrowRight className="w-4 h-4" />}
+                          </Link>
+                        </React.Fragment>
                       ))}
                     </div>
                   </div>
@@ -155,14 +166,23 @@ const Navigation = () => {
                             className="pl-4 space-y-1 overflow-hidden"
                           >
                             {item.items.map((subItem) => (
-                              <Link
-                                key={subItem.path}
-                                to={subItem.path}
-                                onClick={() => setIsOpen(false)}
-                                className="block px-4 py-2 text-sm text-slate-500 hover:text-brand-primary hover:bg-slate-50 rounded-lg"
-                              >
-                                {subItem.name}
-                              </Link>
+                              <React.Fragment key={subItem.path}>
+                                {subItem.isViewAll && (
+                                  <div className="border-t border-slate-200 my-2" />
+                                )}
+                                <Link
+                                  to={subItem.path}
+                                  onClick={() => setIsOpen(false)}
+                                  className={`block px-4 py-2 text-sm rounded-lg ${
+                                    subItem.isViewAll
+                                      ? 'text-brand-primary font-semibold hover:bg-brand-primary/10 flex items-center gap-2'
+                                      : 'text-slate-500 hover:text-brand-primary hover:bg-slate-50'
+                                  }`}
+                                >
+                                  {subItem.name}
+                                  {subItem.isViewAll && <ArrowRight className="w-4 h-4" />}
+                                </Link>
+                              </React.Fragment>
                             ))}
                           </motion.div>
                         )}

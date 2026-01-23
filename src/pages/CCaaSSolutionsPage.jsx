@@ -60,19 +60,19 @@ const CCaaSSolutionsPage = () => {
           <div className="absolute inset-0 z-0">
             <img src="https://images.unsplash.com/photo-1678458536113-839133647b4a" alt="Advanced CCaaS Technology" className="w-full h-full object-cover" />
             {/* Gradient Overlay - Brightened */}
-            <div className="absolute inset-0 bg-slate-900/60 bg-gradient-to-r from-slate-900/80 via-slate-800/50 to-[#3FBA8F]/20" />
+            <div className="absolute inset-0 bg-slate-900/60 bg-gradient-to-r from-slate-900/80 via-slate-800/50 to-brand-accent/20" />
             <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent" />
           </div>
 
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20">
             <motion.div initial="hidden" animate="visible" variants={staggerContainer} className="max-w-4xl">
               <motion.div variants={fadeInUp} className="inline-block px-4 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-md mb-6 shadow-xl">
-                 <span className="text-[#3FBA8F] font-bold tracking-wide uppercase text-xs">Contact Center Management Technology</span>
+                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-accent to-cyan-400 font-bold tracking-wide uppercase text-xs">Contact Center Management Technology</span>
               </motion.div>
               
               <motion.h1 variants={fadeInUp} className="text-5xl md:text-7xl font-extrabold text-white mb-6 leading-tight drop-shadow-lg">
                 NexGen Virtual Workplace <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#3FBA8F] to-emerald-300">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-accent to-cyan-400">
                    CCaaS
                 </span>
               </motion.h1>
@@ -160,13 +160,13 @@ const CCaaSSolutionsPage = () => {
 
         {/* Task 3: Real-Time KPIs (Dual State) */}
         <section className="py-24 bg-slate-900 text-white relative overflow-hidden">
-          <div className="absolute inset-0 bg-[#3FBA8F]/5"></div>
+          <div className="absolute inset-0 bg-gradient-to-br from-brand-accent/5 to-cyan-400/5"></div>
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <motion.div initial="hidden" whileInView="visible" viewport={{
             once: true
           }} variants={fadeInUp} className="text-center mb-16">
               <h2 className="text-4xl md:text-5xl font-bold mb-4">Real-Time KPI's</h2>
-              <p className="text-xl text-[#3FBA8F] font-medium">Hover Over Each Agent to Receive Real-Time KPI's and Performance Metrics</p>
+              <p className="text-xl text-transparent bg-clip-text bg-gradient-to-r from-brand-accent to-cyan-400 font-medium">Hover Over Each Agent to Receive Real-Time KPI's and Performance Metrics</p>
             </motion.div>
 
             <div className="grid lg:grid-cols-2 gap-12 lg:gap-24 mb-16">
@@ -399,7 +399,7 @@ const CCaaSSolutionsPage = () => {
         {/* Task 6: Agent Kudos & Times Square Ticker */}
         <section className="py-24 bg-slate-900 text-white overflow-hidden relative">
           {/* Ticker Animation */}
-          <div className="absolute top-0 w-full bg-[#3FBA8F] py-2 overflow-hidden z-20 shadow-lg">
+          <div className="absolute top-0 w-full bg-gradient-to-r from-brand-accent to-cyan-400 py-2 overflow-hidden z-20 shadow-lg">
             <div className="animate-marquee whitespace-nowrap flex gap-12 text-slate-900 font-bold items-center">
               <span>🏆 Sarah J. just closed a huge deal!</span>
               <span>⭐ Top Performer: Michael R. (CSAT 5.0)</span>
@@ -611,7 +611,7 @@ const CCaaSSolutionsPage = () => {
         </section>
 
         {/* Task 8: Closing/CTA Section */}
-        <section className="py-24 relative overflow-hidden bg-gradient-to-br from-green-100 to-green-50 text-slate-900">
+        <section className="py-24 relative overflow-hidden bg-gradient-to-br from-orange-50 to-cyan-50 text-slate-900">
           <WaveBackground fill="#3FBA8F" opacity={0.1} />
           
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
@@ -626,7 +626,7 @@ const CCaaSSolutionsPage = () => {
           }}>
               <h2 className="text-4xl md:text-6xl font-bold mb-8 leading-tight text-slate-900">
                 Don't Miss Out On Leaving Your <br />
-                <span className="text-[#3FBA8F]">CCaaS Competition In The Dust</span>
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-accent to-cyan-400">CCaaS Competition In The Dust</span>
               </h2>
               <p className="text-xl text-slate-700 mb-12 max-w-3xl mx-auto leading-relaxed">
                 Stop relying on manual reporting and yesterday's data. Transform your operations with real-time visibility, enhance agent performance instantly, and drive ROI that traditional tools can't match.

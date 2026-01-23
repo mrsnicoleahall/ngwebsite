@@ -49,7 +49,7 @@ const BPOSolutionsPage = () => {
               className="w-full h-full object-cover"
             />
             <div className="absolute inset-0 bg-white/90 bg-gradient-to-t from-white via-white/80 to-white/60" />
-            <div className="absolute inset-0 bg-gradient-to-br from-brand-primary/10 via-transparent to-brand-accent/10 mix-blend-overlay" />
+            <div className="absolute inset-0 bg-gradient-to-br from-brand-tertiary/10 via-transparent to-purple-400/10 mix-blend-overlay" />
           </div>
 
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -59,7 +59,7 @@ const BPOSolutionsPage = () => {
               variants={containerVariants}
             >
               <motion.div variants={itemVariants} className="mb-6 inline-block">
-                <span className="px-4 py-2 rounded-full bg-brand-primary/10 text-brand-primary border border-brand-primary/20 text-sm font-semibold backdrop-blur-md uppercase tracking-widest">
+                <span className="px-4 py-2 rounded-full bg-brand-tertiary/10 text-brand-tertiary border border-brand-tertiary/20 text-sm font-semibold backdrop-blur-md uppercase tracking-widest">
                   BPO Solutions
                 </span>
               </motion.div>
@@ -69,7 +69,7 @@ const BPOSolutionsPage = () => {
                 className="text-4xl sm:text-5xl md:text-7xl font-bold text-slate-900 mb-6 leading-tight tracking-tight"
               >
                 NexGen Virtual Workplace for <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary to-brand-accent">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-tertiary to-purple-400">
                    BPOs
                 </span>
               </motion.h1>
@@ -98,8 +98,8 @@ const BPOSolutionsPage = () => {
           </div>
         </section>
 
-        {/* Section 2: Visibility (See your entire BPO) - Consistent Green Gradient */}
-        <section className="py-24 relative bg-gradient-to-br from-[#3FBA8F] to-[#5fb876] text-white">
+        {/* Section 2: Visibility (See your entire BPO) - Purple Gradient */}
+        <section className="py-24 relative bg-gradient-to-br from-brand-tertiary to-purple-400 text-white">
           <WaveBackground className="absolute inset-0 w-full h-full" fill="#ffffff" opacity={0.05} />
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <motion.div 
@@ -176,7 +176,7 @@ const BPOSolutionsPage = () => {
               variants={fadeInUp}
               className="mb-16"
             >
-              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-6">Built for <span className="text-brand-primary">Call Center Reality</span></h2>
+              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-6">Built for <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-tertiary to-purple-400">Call Center Reality</span></h2>
               <p className="text-slate-600 max-w-3xl">
                 Generic tools fail in high-volume environments. We built specific features for the unique pressure of BPO operations.
               </p>
@@ -228,7 +228,7 @@ const BPOSolutionsPage = () => {
         </section>
 
         {/* CTA Section */}
-        <section className="py-24 relative overflow-hidden bg-gradient-to-r from-brand-primary/10 to-brand-accent/10">
+        <section className="py-24 relative overflow-hidden bg-gradient-to-r from-brand-tertiary/10 to-purple-400/10">
            <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-10"></div>
            <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
              <motion.div
@@ -238,7 +238,7 @@ const BPOSolutionsPage = () => {
              >
                <h2 className="text-4xl md:text-6xl font-bold text-slate-900 mb-8">
                  Step Onto Your <br/>
-                 <span className="text-brand-primary">Digital Operations Floor</span>
+                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-tertiary to-purple-400">Digital Operations Floor</span>
                </h2>
                <p className="text-xl text-slate-600 mb-10 max-w-2xl mx-auto">
                  See the difference that true visibility makes for your bottom line.

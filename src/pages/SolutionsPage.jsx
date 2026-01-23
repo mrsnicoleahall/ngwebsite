@@ -81,7 +81,7 @@ const SolutionsPage = () => {
         "Enterprise rollout and configuration support - White-glove onboarding, workspace setup, and user environment design for large deployments."
       ],
       color: 'from-brand-warm to-amber-400',
-      link: '/book-demo'
+      link: '/webex-solutions'
     }
   ];
 

@@ -76,7 +76,7 @@ const SMBSolutionsPage = () => {
         <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-slate-900 text-white">
           <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 z-0" />
           <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-5 z-0" />
-          <div className="absolute top-0 right-0 w-1/2 h-full bg-brand-primary/10 blur-[100px] rounded-full" />
+          <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-br from-brand-primary/20 to-orange-400/10 blur-[100px] rounded-full" />
           
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-20">
             <motion.div initial="hidden" animate="visible" variants={containerVariants}>
@@ -88,7 +88,7 @@ const SMBSolutionsPage = () => {
               
               <motion.h1 variants={itemVariants} className="text-5xl md:text-7xl font-extrabold mb-8 leading-tight tracking-tight">
                 Stop Managing Tools. <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary to-brand-accent">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary to-orange-400">
                   Start Leading Your Team.
                 </span>
               </motion.h1>
@@ -195,7 +195,7 @@ const SMBSolutionsPage = () => {
               </div>
               
               <div className="relative">
-                <div className="absolute -inset-4 bg-gradient-to-tr from-brand-secondary to-brand-primary opacity-20 blur-2xl rounded-3xl" />
+                <div className="absolute -inset-4 bg-gradient-to-tr from-brand-primary to-orange-400 opacity-20 blur-2xl rounded-3xl" />
                 <img src="https://horizons-cdn.hostinger.com/40c5e642-7286-4efc-9977-6fafba669628/2026-01-22_10-26-47-6Sdpd.png" alt="Unified Dashboard Interface" className="relative rounded-2xl shadow-2xl border border-white/50" />
               </div>
             </div>

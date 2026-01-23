@@ -38,6 +38,40 @@ const gradients = [
   },
 ];
 
+// Solution-specific gradients from /solutions page
+const solutionGradients = [
+  {
+    name: 'SMB Solutions',
+    class: 'bg-gradient-to-r from-brand-primary to-orange-400',
+    css: 'bg-gradient-to-r from-[#3FBA8F] to-[#fb923c]',
+    usage: 'SMB Solutions page - icons, buttons, accents, hero overlays.',
+  },
+  {
+    name: 'Enterprise Solutions',
+    class: 'bg-gradient-to-r from-brand-secondary to-blue-500',
+    css: 'bg-gradient-to-r from-[#1E3A5F] to-[#3b82f6]',
+    usage: 'Enterprise Solutions page - professional, corporate feel.',
+  },
+  {
+    name: 'BPO Solutions',
+    class: 'bg-gradient-to-r from-brand-tertiary to-purple-400',
+    css: 'bg-gradient-to-r from-[#8B5CF6] to-[#a78bfa]',
+    usage: 'BPO Solutions page - call center operations theme.',
+  },
+  {
+    name: 'CCaaS Solutions',
+    class: 'bg-gradient-to-r from-brand-accent to-cyan-400',
+    css: 'bg-gradient-to-r from-[#F76E23] to-[#22d3ee]',
+    usage: 'CCaaS Solutions page - contact center technology.',
+  },
+  {
+    name: 'Webex Integration',
+    class: 'bg-gradient-to-r from-brand-warm to-amber-400',
+    css: 'bg-gradient-to-r from-[#D4A574] to-[#fbbf24]',
+    usage: 'Webex integration features and partnerships.',
+  },
+];
+
 export const AllGradients = () => (
   <div className="space-y-8">
     <div>
@@ -60,6 +94,42 @@ export const AllGradients = () => (
           </div>
         </div>
       ))}
+    </div>
+  </div>
+);
+
+export const SolutionGradients = () => (
+  <div className="space-y-8">
+    <div>
+      <h2 className="text-2xl font-bold text-slate-900 mb-2">Solution Page Gradients</h2>
+      <p className="text-slate-600 mb-6">
+        Each solution vertical has its own gradient theme for visual consistency across the /solutions page and individual solution pages.
+      </p>
+    </div>
+
+    <div className="grid md:grid-cols-2 gap-6">
+      {solutionGradients.map((gradient, idx) => (
+        <div key={idx} className="rounded-xl overflow-hidden border border-slate-200 bg-white">
+          <div className={`h-32 ${gradient.css}`} />
+          <div className="p-4">
+            <h3 className="font-semibold text-slate-900">{gradient.name}</h3>
+            <p className="text-sm text-slate-500 mt-1">{gradient.usage}</p>
+            <code className="text-xs bg-slate-100 px-2 py-1 rounded mt-2 block text-slate-600 overflow-x-auto">
+              {gradient.class}
+            </code>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div className="mt-8 p-4 bg-amber-50 border border-amber-200 rounded-lg">
+      <h4 className="font-medium text-amber-800 mb-2">Usage Guidelines</h4>
+      <ul className="text-sm text-amber-700 list-disc list-inside space-y-1">
+        <li>Use the matching gradient on icons, buttons, and section backgrounds</li>
+        <li>Hero text clips should use the solution's gradient</li>
+        <li>CTA buttons can use the gradient or the brand accent color</li>
+        <li>Maintain consistency between /solutions cards and individual pages</li>
+      </ul>
     </div>
   </div>
 );

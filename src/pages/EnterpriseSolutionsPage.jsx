@@ -74,7 +74,7 @@ const EnterpriseSolutionsPage = () => {
               className="max-w-4xl"
             >
               <motion.div variants={itemVariants} className="mb-6 inline-block">
-                <span className="px-4 py-2 rounded-full bg-brand-primary/20 text-brand-primary border border-brand-primary/30 text-sm font-bold backdrop-blur-md uppercase tracking-widest shadow-lg">
+                <span className="px-4 py-2 rounded-full bg-brand-secondary/20 text-blue-400 border border-brand-secondary/30 text-sm font-bold backdrop-blur-md uppercase tracking-widest shadow-lg">
                   Enterprise Solutions
                 </span>
               </motion.div>
@@ -84,7 +84,7 @@ const EnterpriseSolutionsPage = () => {
                 className="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight tracking-tight drop-shadow-2xl"
               >
                 Unite Your Hybrid & <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary to-brand-accent">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-secondary to-blue-500">
                    In-Office Workforce
                 </span>
               </motion.h1>
@@ -98,7 +98,7 @@ const EnterpriseSolutionsPage = () => {
 
               <motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-4">
                 <Link to="/book-demo">
-                  <Button size="lg" className="bg-brand-primary hover:bg-green-700 text-white h-16 px-10 text-xl rounded-xl shadow-xl shadow-brand-primary/25 transition-all hover:scale-105 border-none">
+                  <Button size="lg" className="bg-gradient-to-r from-brand-secondary to-blue-500 hover:from-brand-secondary/90 hover:to-blue-600 text-white h-16 px-10 text-xl rounded-xl shadow-xl shadow-brand-secondary/25 transition-all hover:scale-105 border-none">
                     Book A Tour!
                     <ArrowRight className="ml-3 h-6 w-6" />
                   </Button>
@@ -122,7 +122,7 @@ const EnterpriseSolutionsPage = () => {
                   <div className="p-3 bg-brand-primary/10 rounded-xl">
                     <LayoutTemplate className="w-8 h-8 text-brand-primary" />
                   </div>
-                  <h2 className="text-3xl md:text-4xl font-bold text-slate-900">Get A Custom Branded <br/><span className="text-brand-primary">Interactive Floor Plan</span></h2>
+                  <h2 className="text-3xl md:text-4xl font-bold text-slate-900">Get A Custom Branded <br/><span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-secondary to-blue-500">Interactive Floor Plan</span></h2>
                 </div>
                 
                 <motion.p variants={itemVariants} className="text-slate-600 text-lg mb-8 leading-relaxed">
@@ -158,7 +158,7 @@ const EnterpriseSolutionsPage = () => {
                 viewport={{ once: true }}
                 className="relative"
               >
-                <div className="absolute -inset-4 bg-gradient-to-r from-brand-primary to-brand-accent opacity-20 blur-3xl rounded-full" />
+                <div className="absolute -inset-4 bg-gradient-to-r from-brand-secondary to-blue-500 opacity-20 blur-3xl rounded-full" />
                 <img 
                   src="https://horizons-cdn.hostinger.com/40c5e642-7286-4efc-9977-6fafba669628/screenshot-at-jan-16-09-34-20-QZEpP.png" 
                   alt="Interactive Floor Plan Interface" 

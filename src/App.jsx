@@ -16,6 +16,7 @@ const SMBSolutionsPage = React.lazy(() => import('@/pages/SMBSolutionsPage'));
 const EnterpriseSolutionsPage = React.lazy(() => import('@/pages/EnterpriseSolutionsPage'));
 const BPOSolutionsPage = React.lazy(() => import('@/pages/BPOSolutionsPage'));
 const CCaaSSolutionsPage = React.lazy(() => import('@/pages/CCaaSSolutionsPage'));
+const WebexSolutionsPage = React.lazy(() => import('@/pages/WebexSolutionsPage'));
 const PricingPage = React.lazy(() => import('@/pages/PricingPage'));
 const CCaaSPricingPage = React.lazy(() => import('@/pages/CCaaSPricingPage'));
 
@@ -64,6 +65,7 @@ function App() {
               <Route path="/enterprise-solutions" element={<EnterpriseSolutionsPage />} />
               <Route path="/bpo-solutions" element={<BPOSolutionsPage />} />
               <Route path="/ccaas-solutions" element={<CCaaSSolutionsPage />} />
+              <Route path="/webex-solutions" element={<WebexSolutionsPage />} />
               <Route path="/pricing" element={<PricingPage />} />
               <Route path="/pricing/ccaas" element={<CCaaSPricingPage />} />
               
