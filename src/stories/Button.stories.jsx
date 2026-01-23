@@ -135,15 +135,29 @@ export const BrandCTA = () => (
 );
 
 export const ButtonGroup = () => (
-  <div className="inline-flex rounded-xl border border-slate-200 overflow-hidden">
-    <Button variant="ghost" className="rounded-none border-r border-slate-200">
+  <div className="inline-flex rounded-xl border border-slate-200 overflow-hidden bg-white">
+    <Button variant="ghost" className="rounded-none border-r border-slate-200 text-slate-700 hover:bg-slate-50">
       Day
     </Button>
-    <Button variant="ghost" className="rounded-none border-r border-slate-200 bg-slate-100">
+    <Button variant="ghost" className="rounded-none border-r border-slate-200 bg-slate-100 text-slate-900">
       Week
     </Button>
-    <Button variant="ghost" className="rounded-none">
+    <Button variant="ghost" className="rounded-none text-slate-700 hover:bg-slate-50">
       Month
+    </Button>
+  </div>
+);
+
+export const GradientButtons = () => (
+  <div className="flex flex-wrap gap-4">
+    <Button className="bg-gradient-to-r from-brand-primary to-brand-accent text-white border-none hover:opacity-90">
+      Primary Gradient <ArrowRight className="ml-2 h-4 w-4" />
+    </Button>
+    <Button className="bg-gradient-to-r from-brand-secondary to-brand-primary text-white border-none hover:opacity-90">
+      Secondary Gradient
+    </Button>
+    <Button className="bg-gradient-to-br from-slate-900 to-slate-700 text-white border-none hover:opacity-90">
+      Dark Gradient
     </Button>
   </div>
 );
