@@ -1,14 +1,13 @@
-name: Build & Deploy to SFTP
+name: Build & Deploy to FTP
 
 on:
   push:
     branches:
       - main
   schedule:
-    - cron: "0 12 * * *"
+    - cron: "0 12 * * *"   # Every day at 12:00 UTC
   workflow_dispatch:
-  repository_dispatch:
-    types: [ghost_publish]
+  repository_dispatch:      # listens to ALL custom dispatch events
 
 concurrency:
   group: deploy-to-ftp
@@ -16,10 +15,16 @@ concurrency:
 
 jobs:
   build-and-deploy:
-    name: Build site and deploy via SFTP
+    name: Build site and deploy via FTP
     runs-on: ubuntu-latest
 
     steps:
+      - name: Debug repository_dispatch
+        if: github.event_name == 'repository_dispatch'
+        run: |
+          echo "action=${{ github.event.action }}"
+          echo 'payload=${{ toJson(github.event.client_payload) }}'
+
       - name: Checkout main
         uses: actions/checkout@v4
         with:
@@ -34,6 +39,9 @@ jobs:
       - name: Install deps
         run: npm ci
 
+      - name: Install sharp for linux-x64
+        run: npm install --os=linux --cpu=x64 sharp
+
       - name: Build
         env:
           CI: true
@@ -43,12 +51,23 @@ jobs:
         run: |
           test -d dist && echo "dist/ found" || (echo "dist/ not found. Check your build." && exit 1)
 
-      - name: Deploy files via SFTP (rsync over SSH)
-        run: |
-          mkdir -p ~/.ssh
-          echo "${{ secrets.SFTP_KEY }}" > ~/.ssh/id_rsa
-          chmod 600 ~/.ssh/id_rsa
+      - name: Run validators
+        run: npm run validate
 
-          ssh-keyscan -p 22 ${{ secrets.SFTP_HOST }} >> ~/.ssh/known_hosts
+      - name: Upload validation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: validation-report
+          path: ops/llm-audit/report.json
+          retention-days: 30
 
-          rsync -avz --delete -e "ssh -p 22" dist/ ${{ secrets.SFTP_USERNAME }}@${{ secrets.SFTP_HOST }}:/public_html/
+      - name: Deploy files via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: dist/
+          server-dir: /public_html/
+          dangerous-clean-slate: false
