@@ -66,7 +66,7 @@ const CCaaSSolutionsPage = () => {
 
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20">
             <motion.div initial="hidden" animate="visible" variants={staggerContainer} className="max-w-4xl">
-              <motion.div variants={fadeInUp} className="inline-block px-4 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-md mb-6 shadow-xl">
+              <motion.div variants={fadeInUp} className="inline-block px-4 py-1.5 rounded-full bg-white/10 border border-white/20 bg-slate-800/80 mb-6 shadow-xl">
                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-accent to-cyan-400 font-bold tracking-wide uppercase text-xs">Contact Center Management Technology</span>
               </motion.div>
               
@@ -136,9 +136,7 @@ const CCaaSSolutionsPage = () => {
               once: true
             }} transition={{
               delay: idx * 0.1
-            }} whileHover={{
-              y: -10
-            }} className="bg-slate-50 p-8 rounded-2xl border border-slate-200 hover:border-[#3FBA8F]/50 shadow-sm hover:shadow-xl transition-all duration-300 group">
+            }} className="bg-slate-50 p-8 rounded-2xl border border-slate-200 hover:border-[#3FBA8F]/50 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300 group">
                   <div className="w-14 h-14 bg-[#3FBA8F]/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-[#3FBA8F] transition-colors duration-300">
                     <item.icon className="w-7 h-7 text-[#3FBA8F] group-hover:text-white transition-colors duration-300" />
                   </div>
@@ -180,7 +178,7 @@ const CCaaSSolutionsPage = () => {
             }} viewport={{
               once: true
             }} className="group relative">
-                <div className="absolute -inset-1 bg-gradient-to-r from-green-500 to-emerald-600 rounded-2xl blur opacity-25 group-hover:opacity-75 transition duration-500"></div>
+                <div className="absolute -inset-1 bg-gradient-to-r from-green-500/25 to-emerald-600/25 rounded-2xl group-hover:from-green-500/50 group-hover:to-emerald-600/50 transition duration-500"></div>
                 <div className="relative bg-slate-800 rounded-2xl overflow-hidden border border-slate-700 h-[400px]">
                   <img src="https://horizons-cdn.hostinger.com/40c5e642-7286-4efc-9977-6fafba669628/ccaas-kpis-success-cyZDm.gif" alt="Agent on target" className="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700" />
                   <div className="absolute top-4 right-4 bg-green-500 text-white px-3 py-1 rounded-full text-sm font-bold shadow-lg animate-pulse">
@@ -188,7 +186,7 @@ const CCaaSSolutionsPage = () => {
                   </div>
                   
                   {/* KPI Overlay */}
-                  <div className="absolute inset-0 bg-slate-900/80 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center items-center p-8">
+                  <div className="absolute inset-0 bg-slate-900/80 bg-slate-900/95 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center items-center p-8">
                     <div className="text-center space-y-4 w-full">
                       <div className="w-16 h-16 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-2">
                         <Check className="w-8 h-8 text-green-400" />
@@ -228,7 +226,7 @@ const CCaaSSolutionsPage = () => {
             }} viewport={{
               once: true
             }} className="group relative">
-                <div className="absolute -inset-1 bg-gradient-to-r from-red-500 to-orange-600 rounded-2xl blur opacity-25 group-hover:opacity-75 transition duration-500"></div>
+                <div className="absolute -inset-1 bg-gradient-to-r from-red-500/25 to-orange-600/25 rounded-2xl group-hover:from-red-500/50 group-hover:to-orange-600/50 transition duration-500"></div>
                 <div className="relative bg-slate-800 rounded-2xl overflow-hidden border border-slate-700 h-[400px]">
                   <img src="https://horizons-cdn.hostinger.com/40c5e642-7286-4efc-9977-6fafba669628/ccaas-kpis-reporting-g7js3.gif" alt="Agent needing assistance" className="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700" />
                   <div className="absolute top-4 right-4 bg-red-500 text-white px-3 py-1 rounded-full text-sm font-bold shadow-lg animate-pulse">
@@ -236,7 +234,7 @@ const CCaaSSolutionsPage = () => {
                   </div>
                   
                   {/* KPI Overlay */}
-                  <div className="absolute inset-0 bg-slate-900/80 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center items-center p-8">
+                  <div className="absolute inset-0 bg-slate-900/80 bg-slate-900/95 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center items-center p-8">
                     <div className="text-center space-y-4 w-full">
                       <div className="w-16 h-16 bg-red-500/20 rounded-full flex items-center justify-center mx-auto mb-2">
                         <AlertTriangle className="w-8 h-8 text-red-400" />
@@ -385,7 +383,7 @@ const CCaaSSolutionsPage = () => {
                   icon: Lock,
                   title: 'Secure Access',
                   desc: 'Role-based permissions'
-                }].map((card, i) => <div key={i} className="bg-white/10 backdrop-blur-md p-6 rounded-xl border border-white/20 hover:bg-white/20 transition-all cursor-default">
+                }].map((card, i) => <div key={i} className="bg-white/10 bg-slate-800/80 p-6 rounded-xl border border-white/20 hover:bg-white/20 transition-all cursor-default">
                         <card.icon className="w-10 h-10 text-[#3FBA8F] mb-4" />
                         <h3 className="text-xl font-bold text-white mb-2">{card.title}</h3>
                         <p className="text-slate-300 text-sm">{card.desc}</p>

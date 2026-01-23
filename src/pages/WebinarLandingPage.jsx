@@ -126,7 +126,7 @@ const WebinarLandingPage = () => {
           {/* Background */}
           <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-brand-secondary to-slate-900" />
           <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/diagmonds-light.png')] opacity-5" />
-          <div className="absolute top-0 right-0 w-1/2 h-full bg-brand-primary/10 blur-[150px] rounded-full" />
+          <div className="absolute top-0 right-0 w-1/2 h-full bg-brand-primary/5 rounded-full" />
 
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
@@ -175,7 +175,7 @@ const WebinarLandingPage = () => {
                 </motion.div>
 
                 {/* What You'll Learn */}
-                <motion.div variants={itemVariants} className="bg-white/5 backdrop-blur-sm rounded-xl p-6 border border-white/10">
+                <motion.div variants={itemVariants} className="bg-slate-800/50 rounded-xl p-6 border border-white/10">
                   <h3 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
                     <Play className="w-5 h-5 text-brand-primary" />
                     What You'll Learn

@@ -74,7 +74,7 @@ const EnterpriseSolutionsPage = () => {
               className="max-w-4xl"
             >
               <motion.div variants={itemVariants} className="mb-6 inline-block">
-                <span className="px-4 py-2 rounded-full bg-brand-secondary/20 text-blue-400 border border-brand-secondary/30 text-sm font-bold backdrop-blur-md uppercase tracking-widest shadow-lg">
+                <span className="px-4 py-2 rounded-full bg-brand-secondary/20 text-blue-400 border border-brand-secondary/30 text-sm font-bold uppercase tracking-widest shadow-lg">
                   Enterprise Solutions
                 </span>
               </motion.div>
@@ -158,7 +158,7 @@ const EnterpriseSolutionsPage = () => {
                 viewport={{ once: true }}
                 className="relative"
               >
-                <div className="absolute -inset-4 bg-gradient-to-r from-brand-secondary to-blue-500 opacity-20 blur-3xl rounded-full" />
+                <div className="absolute -inset-4 bg-gradient-to-r from-brand-secondary/20 to-blue-500/20 rounded-full" />
                 <img 
                   src="https://horizons-cdn.hostinger.com/40c5e642-7286-4efc-9977-6fafba669628/screenshot-at-jan-16-09-34-20-QZEpP.png" 
                   alt="Interactive Floor Plan Interface" 
@@ -266,7 +266,7 @@ const EnterpriseSolutionsPage = () => {
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
                   transition={{ delay: idx * 0.05 }}
-                  className="bg-white/10 backdrop-blur-md p-6 rounded-xl border border-white/10 hover:bg-white/20 transition-all duration-300 hover:-translate-y-1"
+                  className="bg-slate-800/50 p-6 rounded-xl border border-white/10 hover:bg-slate-700/50 transition-all duration-300 hover:-translate-y-1"
                 >
                   <div className="flex gap-4 items-start">
                     <Check className="w-6 h-6 text-brand-primary flex-shrink-0 mt-1" />

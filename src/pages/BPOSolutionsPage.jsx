@@ -59,7 +59,7 @@ const BPOSolutionsPage = () => {
               variants={containerVariants}
             >
               <motion.div variants={itemVariants} className="mb-6 inline-block">
-                <span className="px-4 py-2 rounded-full bg-brand-tertiary/10 text-brand-tertiary border border-brand-tertiary/20 text-sm font-semibold backdrop-blur-md uppercase tracking-widest">
+                <span className="px-4 py-2 rounded-full bg-brand-tertiary/10 text-brand-tertiary border border-brand-tertiary/20 text-sm font-semibold uppercase tracking-widest">
                   BPO Solutions
                 </span>
               </motion.div>
@@ -89,7 +89,7 @@ const BPOSolutionsPage = () => {
                   </Button>
                 </Link>
                 <Link to="/solutions">
-                  <Button size="lg" variant="outline" className="border-slate-300 text-slate-700 hover:bg-slate-50 h-14 px-8 text-lg rounded-full backdrop-blur-sm">
+                  <Button size="lg" variant="outline" className="border-slate-300 text-slate-700 hover:bg-slate-50 h-14 px-8 text-lg rounded-full bg-white/80">
                     View Features
                   </Button>
                 </Link>

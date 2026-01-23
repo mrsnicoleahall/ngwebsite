@@ -140,7 +140,7 @@ const HomePage = () => {
                 animate={{ opacity: 1, x: 0 }} 
                 transition={{ duration: 0.6 }}
               >
-                <div className="inline-block px-4 py-1.5 rounded-full bg-brand-primary/10 border border-brand-primary/20 backdrop-blur-sm mb-6">
+                <div className="inline-block px-4 py-1.5 rounded-full bg-brand-primary/10 border border-brand-primary/20 mb-6">
                    <span className="text-brand-primary font-semibold tracking-wide uppercase text-xs">Virtual Workplace Platform</span>
                 </div>
                 <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-slate-900 mb-6 leading-tight">
@@ -160,7 +160,7 @@ const HomePage = () => {
                     </Button>
                   </Link>
                   <Link to="/solutions">
-                    <Button size="lg" variant="outline" className="border-slate-300 text-slate-700 hover:bg-slate-50 h-12 px-8 text-lg bg-white/50 backdrop-blur-sm">
+                    <Button size="lg" variant="outline" className="border-slate-300 text-slate-700 hover:bg-slate-50 h-12 px-8 text-lg bg-white/80">
                       Explore Solutions
                     </Button>
                   </Link>
@@ -183,8 +183,8 @@ const HomePage = () => {
                   <div className="absolute inset-0 bg-gradient-to-tr from-brand-primary/10 to-transparent mix-blend-multiply"></div>
                 </div>
                 {/* Decorative blobs behind image - contained within parent */}
-                <div className="absolute bottom-0 right-0 w-64 h-64 bg-brand-primary/10 rounded-full blur-3xl -z-10 translate-x-10 translate-y-10" />
-                <div className="absolute top-0 left-0 w-64 h-64 bg-brand-accent/10 rounded-full blur-3xl -z-10 -translate-x-10 -translate-y-10" />
+                <div className="absolute bottom-0 right-0 w-64 h-64 bg-brand-primary/5 rounded-full -z-10 translate-x-10 translate-y-10" />
+                <div className="absolute top-0 left-0 w-64 h-64 bg-brand-accent/5 rounded-full -z-10 -translate-x-10 -translate-y-10" />
               </motion.div>
             </div>
           </div>
@@ -199,7 +199,7 @@ const HomePage = () => {
                  initial={{ opacity: 0, y: 20 }} 
                  whileInView={{ opacity: 1, y: 0 }} 
                  viewport={{ once: true }} 
-                 className="bg-black/30 backdrop-blur-md p-8 rounded-2xl border border-white/20 shadow-lg" // Changed bg-white/10 to bg-black/30 for darkening
+                 className="bg-slate-900/70 p-8 rounded-2xl border border-white/20 shadow-lg"
                >
                  <div className="flex items-center gap-4 mb-6">
                    <div className="p-3 bg-red-500/20 rounded-lg">

@@ -87,7 +87,7 @@ const WebexSolutionsPage = () => {
           <div className="absolute inset-0 z-0">
             <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-slate-800 to-amber-900/30" />
             <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-5" />
-            <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-bl from-brand-warm/20 to-amber-400/10 blur-[100px] rounded-full" />
+            <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-bl from-brand-warm/10 to-amber-400/5 rounded-full" />
           </div>
 
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20">
@@ -98,7 +98,7 @@ const WebexSolutionsPage = () => {
               className="max-w-4xl"
             >
               <motion.div variants={itemVariants} className="mb-6 inline-block">
-                <span className="px-5 py-2 rounded-full bg-brand-warm/20 text-amber-300 border border-brand-warm/30 text-sm font-bold uppercase tracking-widest backdrop-blur-md">
+                <span className="px-5 py-2 rounded-full bg-brand-warm/20 text-amber-300 border border-brand-warm/30 text-sm font-bold uppercase tracking-widest">
                   Webex Integration
                 </span>
               </motion.div>
@@ -133,7 +133,7 @@ const WebexSolutionsPage = () => {
 
           {/* Cisco Webex partnership badge */}
           <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10">
-            <div className="flex items-center gap-3 px-6 py-3 bg-white/10 backdrop-blur-md rounded-full border border-white/20">
+            <div className="flex items-center gap-3 px-6 py-3 bg-slate-800/50 rounded-full border border-white/20">
               <Globe className="w-5 h-5 text-amber-400" />
               <span className="text-white/80 text-sm font-medium">Powered by Cisco Webex Technology</span>
             </div>
@@ -254,7 +254,7 @@ const WebexSolutionsPage = () => {
                 viewport={{ once: true }}
                 className="relative"
               >
-                <div className="absolute -inset-4 bg-gradient-to-tr from-brand-warm to-amber-400 opacity-20 blur-2xl rounded-3xl" />
+                <div className="absolute -inset-4 bg-gradient-to-tr from-brand-warm/20 to-amber-400/20 rounded-3xl" />
                 <img
                   src="https://horizons-cdn.hostinger.com/40c5e642-7286-4efc-9977-6fafba669628/screenshot-at-jan-16-09-34-20-QZEpP.png"
                   alt="NexGen Webex Integration Interface"
