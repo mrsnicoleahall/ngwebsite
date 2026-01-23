@@ -43,8 +43,9 @@ Allow: /
 # Atom: https://nexgenworkplace.com/atom.xml
 # JSON Feed: https://nexgenworkplace.com/feed.json
 
-# Disallow admin/internal paths (if any)
+# Disallow admin/internal paths
 Disallow: /admin/
 Disallow: /api/
 Disallow: /*.json$
 Disallow: /cdn-cgi/
+Disallow: /storybook/

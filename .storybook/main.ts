@@ -15,6 +15,11 @@ const config: StorybookConfig = {
   docs: {
     autodocs: 'tag'
   },
+  previewHead: (head) => `
+    ${head}
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+    <meta name="googlebot" content="noindex, nofollow" />
+  `,
   viteFinal: async (config) => {
     if (config.resolve) {
       config.resolve.alias = {
