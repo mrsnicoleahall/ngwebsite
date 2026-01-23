@@ -489,13 +489,48 @@ const StyleGuidePage = () => {
                 </div>
               </div>
 
-              {/* Hero Section Micro-Example */}
+              {/* Solutions Page Hero (Standard Pattern) */}
               <div className="space-y-4">
-                <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-500">Hero Header</h3>
+                <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-500">Solutions Page Hero</h3>
+                <p className="text-xs text-slate-400 mb-2">Standard pattern for SMB, BPO, CCaaS, Enterprise, and Webex pages. Uses dark gradient overlay with white text.</p>
+                <div className="relative rounded-3xl overflow-hidden text-white min-h-[350px] flex items-center justify-center">
+                   {/* Background with dark gradient overlay */}
+                   <div className="absolute inset-0">
+                     <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c" alt="Team" className="w-full h-full object-cover" />
+                     <div className="absolute inset-0 bg-gradient-to-r from-slate-900/95 via-slate-900/80 to-slate-900/60" />
+                   </div>
+
+                   <div className="relative z-10 text-center px-6 py-10">
+                     <span className="px-4 py-1.5 rounded-full bg-[#3FBA8F]/20 text-[#3FBA8F] border border-[#3FBA8F]/30 text-xs font-bold uppercase tracking-widest mb-4 inline-block">
+                       Solutions Badge
+                     </span>
+                     <h2 className="text-3xl md:text-4xl font-extrabold mb-4 leading-tight">
+                       Main Headline <br />
+                       <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#3FBA8F] to-[#F5A25D]">Gradient Text</span>
+                     </h2>
+                     <p className="text-slate-300 mb-6 text-sm leading-relaxed max-w-md mx-auto">
+                       Supporting description with text-slate-300 for readability on dark backgrounds.
+                     </p>
+                     <Button className="bg-[#F5A25D] hover:bg-[#d98a48] text-white border-none shadow-lg shadow-[#F5A25D]/20 rounded-full px-8">
+                       Book A Tour!
+                       <ArrowRight className="ml-2 w-4 h-4" />
+                     </Button>
+                   </div>
+                </div>
+                <div className="bg-slate-100 dark:bg-slate-800 p-3 rounded-lg text-xs font-mono text-slate-600 dark:text-slate-300">
+                  <p className="mb-1"><strong>Section:</strong> text-white min-h-screen</p>
+                  <p className="mb-1"><strong>Overlay:</strong> bg-gradient-to-r from-slate-900/95 via-slate-900/80 to-slate-900/60</p>
+                  <p><strong>Description:</strong> text-slate-300</p>
+                </div>
+              </div>
+
+              {/* Generic Hero Header */}
+              <div className="space-y-4">
+                <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-500">Generic Hero Header</h3>
                 <div className="relative rounded-3xl overflow-hidden bg-slate-900 text-white p-10 flex flex-col items-start justify-center min-h-[300px]">
                    <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-slate-800 to-[#3FBA8F]/20" />
                    <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-20" />
-                   
+
                    <div className="relative z-10 max-w-md">
                      <span className="px-3 py-1 rounded-full bg-[#3FBA8F]/20 text-[#3FBA8F] border border-[#3FBA8F]/30 text-xs font-bold mb-4 inline-block">
                        NEW FEATURE

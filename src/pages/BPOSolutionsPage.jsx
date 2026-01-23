@@ -40,56 +40,51 @@ const BPOSolutionsPage = () => {
       <div className="bg-white min-h-screen font-sans selection:bg-brand-primary selection:text-white">
         
         {/* Hero Section */}
-        <section className="relative h-screen flex items-center justify-center overflow-hidden">
+        <section className="relative min-h-screen flex items-center justify-center overflow-hidden text-white">
           {/* Background Image with Overlay */}
           <div className="absolute inset-0 z-0">
-            <img 
-              src="https://images.unsplash.com/photo-1678458536113-839133647b4a" 
-              alt="BPO Operations Floor" 
+            <img
+              src="https://images.unsplash.com/photo-1678458536113-839133647b4a"
+              alt="BPO Operations Floor"
               className="w-full h-full object-cover"
             />
-            <div className="absolute inset-0 bg-white/90 bg-gradient-to-t from-white via-white/80 to-white/60" />
+            <div className="absolute inset-0 bg-gradient-to-r from-slate-900/95 via-slate-900/80 to-slate-900/60" />
           </div>
 
-          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-20">
             <motion.div
               initial="hidden"
               animate="visible"
               variants={containerVariants}
             >
               <motion.div variants={itemVariants} className="mb-6 inline-block">
-                <span className="px-4 py-2 rounded-full bg-brand-tertiary/10 text-brand-tertiary border border-brand-tertiary/20 text-sm font-semibold uppercase tracking-widest">
+                <span className="px-5 py-2 rounded-full bg-brand-tertiary/20 text-brand-tertiary border border-brand-tertiary/30 text-sm font-bold uppercase tracking-widest">
                   BPO Solutions
                 </span>
               </motion.div>
-              
-              <motion.h1 
+
+              <motion.h1
                 variants={itemVariants}
-                className="text-4xl sm:text-5xl md:text-7xl font-bold text-slate-900 mb-6 leading-tight tracking-tight"
+                className="text-5xl md:text-7xl font-extrabold text-white mb-8 leading-tight tracking-tight"
               >
                 NexGen Virtual Workplace for <br />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-tertiary to-purple-400">
                    BPOs
                 </span>
               </motion.h1>
-              
-              <motion.p 
+
+              <motion.p
                 variants={itemVariants}
-                className="text-xl md:text-2xl text-slate-600 max-w-4xl mx-auto mb-10 font-light"
+                className="text-xl md:text-2xl text-slate-300 max-w-3xl mx-auto mb-10 font-light leading-relaxed"
               >
                 Full visibility, real-time control, and a workforce that actually feels connected.
               </motion.p>
 
-              <motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-4 justify-center">
+              <motion.div variants={itemVariants} className="flex justify-center">
                 <Link to="/book-demo">
-                  <Button size="lg" className="bg-brand-accent hover:bg-orange-600 text-white h-14 px-8 text-lg rounded-full shadow-lg shadow-brand-accent/25 transition-all hover:scale-105 border-none">
-                    Book Your Demo
-                    <ArrowRight className="ml-2 h-5 w-5" />
-                  </Button>
-                </Link>
-                <Link to="/solutions">
-                  <Button size="lg" variant="outline" className="border-slate-300 text-slate-700 hover:bg-slate-50 h-14 px-8 text-lg rounded-full bg-white/80">
-                    View Features
+                  <Button size="lg" className="bg-brand-accent hover:bg-orange-600 text-white h-16 px-12 text-xl rounded-full shadow-lg shadow-brand-accent/25 hover:scale-105 transition-all duration-300 border-none">
+                    Book A Tour!
+                    <ArrowRight className="ml-3 h-6 w-6" />
                   </Button>
                 </Link>
               </motion.div>

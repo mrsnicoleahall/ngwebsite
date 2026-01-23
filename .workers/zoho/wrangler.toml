@@ -1,0 +1,26 @@
+name = "ngvw-zoho-leads"
+main = "worker.js"
+compatibility_date = "2024-01-01"
+
+# Account ID - set via CLOUDFLARE_ACCOUNT_ID env var or uncomment and add here
+# account_id = "your-account-id"
+
+# KV namespace for caching tokens (optional but recommended)
+# [[kv_namespaces]]
+# binding = "TOKEN_KV"
+# id = "your-kv-namespace-id"
+
+[vars]
+# These are non-secret values. Secrets should be set via `wrangler secret put`
+ZOHO_ACCOUNTS_BASE_URL = "https://accounts.zoho.com"
+ZOHO_CRM_API_BASE_URL = "https://www.zohoapis.com"
+
+# To deploy:
+# 1. cd .workers/zoho
+# 2. npx wrangler login (if not already logged in)
+# 3. Set secrets:
+#    npx wrangler secret put ZOHO_CLIENT_ID
+#    npx wrangler secret put ZOHO_CLIENT_SECRET
+#    npx wrangler secret put ZOHO_REDIRECT_URI
+#    npx wrangler secret put ZOHO_REFRESH_TOKEN
+# 4. npx wrangler deploy
