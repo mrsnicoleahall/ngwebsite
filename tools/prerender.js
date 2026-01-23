@@ -221,8 +221,9 @@ async function prerender() {
 
 /**
  * Count HTML files in directory recursively
+ * Skips storybook directory
  */
-function countHtmlFiles(dir) {
+function countHtmlFiles(dir, skipDirs = ['storybook']) {
   let count = 0;
   const files = fs.readdirSync(dir);
 
@@ -231,7 +232,9 @@ function countHtmlFiles(dir) {
     const stat = fs.statSync(filePath);
 
     if (stat.isDirectory()) {
-      count += countHtmlFiles(filePath);
+      if (!skipDirs.includes(file)) {
+        count += countHtmlFiles(filePath, skipDirs);
+      }
     } else if (file.endsWith('.html')) {
       count++;
     }

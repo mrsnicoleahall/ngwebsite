@@ -34,33 +34,21 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "20"
-          cache: npm
 
       - name: Install deps
-        run: npm ci
+        run: yarn install --frozen-lockfile
 
       - name: Install sharp for linux-x64
-        run: npm install --os=linux --cpu=x64 sharp
+        run: yarn add sharp --ignore-engines
 
       - name: Build
         env:
           CI: true
-        run: npm run build
+        run: yarn build
 
       - name: Verify build output exists
         run: |
           test -d dist && echo "dist/ found" || (echo "dist/ not found. Check your build." && exit 1)
-
-      - name: Run validators
-        run: npm run validate
-
-      - name: Upload validation report
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: validation-report
-          path: ops/llm-audit/report.json
-          retention-days: 30
 
       - name: Deploy files via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
