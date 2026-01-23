@@ -26,7 +26,7 @@ const PartnerPage = () => {
 
   const partnershipTypes = [
     {
-      title: "Earn commissions as a NexGen virtual office affiliate partner",
+      title: "Earn commissions as a NexGen Virtual Workplace affiliate partner",
       description: "Earn 1% on all closed deals referred by you. If you bring the lead to a demo, you earn 2%!",
       buttonText: "Become An Affiliate!",
       buttonLink: "https://dash.partnerstack.com/application?company=nexgentechnologiesllc&group=affiliates",
@@ -35,7 +35,7 @@ const PartnerPage = () => {
       color: "bg-blue-500"
     },
     {
-      title: "Independent Sales Agent (ISA) partnership with NexGen Virtual Office",
+      title: "Independent Sales Agent (ISA) partnership with NexGen Virtual Workplace",
       description: "Earn between 8% and 15% on closed deals. This program is for serious sales professionals ready to grow with us.",
       buttonText: "Join Our ISA Program",
       buttonLink: "https://dash.partnerstack.com/application?company=nexgentechnologiesllc&group=standardisa",
@@ -44,7 +44,7 @@ const PartnerPage = () => {
       color: "bg-green-600" 
     },
     {
-      title: "Authorized reseller of NexGen hybrid workplace and virtual office software",
+      title: "Authorized reseller of NexGen Virtual Workplace software",
       description: "We are available via TD SYNNEX. Leverage your existing distribution channels to sell NexGen solutions.",
       buttonText: "Sign into the TD SYNNEX Marketplace",
       buttonLink: "https://ec.synnex.com/ecx/?appName=stellr-reseller-portal&callbackurl=https%3A%2F%2Fec.synnex.com%2Fstellr-reseller-portal%2Fdynamic%2Fmarketplace%2Fhome%3FmarketKey%3DNexGen",
@@ -60,7 +60,7 @@ const PartnerPage = () => {
     "Marketing Resources",
     "Access to Product & Service Training",
     "Certification Program",
-    "Free NexGen Virtual Office Subscription (up to 10 offices)",
+    "Free NexGen Virtual Workplace Subscription (up to 10 workspaces)",
     "Participate in Sales Cycle",
     "Have 10 Sub Agents",
     "Earn Commission"

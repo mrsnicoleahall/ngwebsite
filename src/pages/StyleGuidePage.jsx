@@ -481,7 +481,7 @@ const StyleGuidePage = () => {
                        <Zap className="w-6 h-6" />
                      </div>
                      <h4 className="text-xl font-bold text-slate-900 mb-3">Instant Deployment</h4>
-                     <p className="text-slate-600 mb-6">Launch your virtual office in minutes, not months. Pre-configured templates make it easy.</p>
+                     <p className="text-slate-600 mb-6">Launch your virtual workplace in minutes, not months. Pre-configured templates make it easy.</p>
                      <div className="flex items-center text-[#F5A25D] font-bold text-sm">
                        Learn more <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
                      </div>
@@ -576,7 +576,7 @@ const StyleGuidePage = () => {
 
           {/* Usage Guidelines */}
           <section className="bg-slate-900 text-slate-300 rounded-3xl p-8 md:p-12 relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-[#3FBA8F] opacity-10 blur-3xl rounded-full" />
+            {/* Decorative element removed for performance */}
             
             <div className="relative z-10 max-w-3xl">
               <h2 className="text-3xl font-bold text-white mb-6">Usage Guidelines</h2>

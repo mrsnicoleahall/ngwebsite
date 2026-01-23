@@ -197,7 +197,7 @@ const BookDemoPage = () => {
     <>
       <Helmet>
         <title>Book a Demo - NexGen Virtual Workplace</title>
-        <meta name="description" content="Schedule a personalized demo of NexGen Virtual Workplace. See how our platform can transform your remote team's productivity." />
+        <meta name="description" content="Schedule a personalized demo of NexGen Virtual Workplace. See how our platform builds real-time communication, collaboration, and culture for all teams." />
       </Helmet>
 
       <div className="min-h-screen bg-slate-50 font-sans selection:bg-brand-primary selection:text-white flex flex-col">
@@ -255,7 +255,7 @@ const BookDemoPage = () => {
                 {
                   icon: Video,
                   title: "Live Walkthrough",
-                  desc: "Tour a live virtual office environment with an expert guide.",
+                  desc: "Tour a live virtual workplace environment with an expert guide.",
                   action: "Book Below",
                   color: "bg-blue-500"
                 },
@@ -554,7 +554,7 @@ const BookDemoPage = () => {
 
                 {/* Direct Contact Card */}
                 <div className="bg-gradient-to-br from-slate-900 to-slate-800 rounded-2xl p-8 text-white shadow-xl relative overflow-hidden">
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-brand-primary/20 blur-3xl rounded-full transform translate-x-1/2 -translate-y-1/2" />
+                  {/* Decorative element removed for performance */}
                   
                   <h4 className="text-lg font-bold mb-6 flex items-center gap-2">
                     <Sparkles className="w-5 h-5 text-yellow-400" />

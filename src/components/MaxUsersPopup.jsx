@@ -17,10 +17,7 @@ const MaxUsersPopup = ({ isOpen, maxValue, onClose }) => {
           transition={{ type: "spring", stiffness: 300, damping: 25 }}
           className="absolute left-0 right-0 z-50 mx-auto mt-4 w-full max-w-md"
         >
-          <div className="relative overflow-hidden rounded-xl border border-white/20 bg-gradient-to-br from-slate-900/95 via-slate-800/95 to-slate-900/95 p-6 shadow-2xl backdrop-blur-xl ring-1 ring-black/5">
-            {/* Background decorative glow */}
-            <div className="absolute -top-10 -right-10 h-32 w-32 rounded-full bg-brand-primary/20 blur-3xl" />
-            <div className="absolute -bottom-10 -left-10 h-32 w-32 rounded-full bg-brand-accent/20 blur-3xl" />
+          <div className="relative overflow-hidden rounded-xl border border-white/20 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 p-6 shadow-2xl ring-1 ring-black/5">
 
             {/* Close Button */}
             <button

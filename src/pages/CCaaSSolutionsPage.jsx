@@ -427,7 +427,7 @@ const CCaaSSolutionsPage = () => {
                 </div>
                 <h2 className="text-4xl font-bold mb-6">Agent Kudos and Times Square Ticker</h2>
                 <p className="text-slate-300 text-lg mb-8">
-                  Boost morale instantly. Supervisors can right-click any agent to send "Kudos," which are instantly broadcasted on the virtual office "Times Square" ticker for the entire company to see.
+                  Boost morale instantly. Supervisors can right-click any agent to send "Kudos," which are instantly broadcasted on the virtual workplace "Times Square" ticker for the entire company to see.
                 </p>
 
                 <div className="grid grid-cols-2 gap-4 mb-8">

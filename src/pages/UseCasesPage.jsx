@@ -21,8 +21,8 @@ const UseCasesPage = () => {
     <>
       <Helmet>
         <title>Industry Use Cases | NexGen Virtual Workplace</title>
-        <meta name="description" content="See how NexGen Virtual Workplace transforms industries including Legal, Education, and Healthcare with tailored virtual environments." />
-        <meta name="keywords" content="virtual law office, remote education platform, telehealth workplace, virtual healthcare office, legal technology" />
+        <meta name="description" content="See how NexGen Virtual Workplace transforms industries including Legal, Education, and Healthcare with tailored communication and collaboration solutions." />
+        <meta name="keywords" content="virtual workplace legal, education platform, telehealth workplace, healthcare collaboration, legal technology" />
         <meta property="og:title" content="Industry Use Cases | NexGen Virtual Workplace" />
         <meta property="og:description" content="Tailored virtual workplace solutions for Legal, Education, and Healthcare sectors." />
       </Helmet>

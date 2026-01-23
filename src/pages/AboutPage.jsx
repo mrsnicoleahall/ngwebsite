@@ -37,8 +37,8 @@ const AboutPage = () => {
   return <>
       <Helmet>
         <title>About NexGen Virtual Workplace | Our Mission & Vision</title>
-        <meta name="description" content="Discover NexGen Virtual Workplace's mission to revolutionize remote work. Learn about our values, vision, and the team empowering businesses globally." />
-        <meta name="keywords" content="about nexgen, virtual workplace mission, remote work vision, business collaboration, company values" />
+        <meta name="description" content="Discover how NexGen builds workplaces that cultivate real-time communication, community, collaboration, and culture for all work environments." />
+        <meta name="keywords" content="about nexgen, virtual workplace mission, business collaboration, company values, workplace culture, team communication" />
       </Helmet>
 
       <div className="bg-white">

@@ -254,10 +254,10 @@ const CCaaSPricingPage = () => {
             >
                {/* Value Prop Card */}
                <div className="bg-gradient-to-br from-slate-900 to-slate-800 text-white p-8 rounded-3xl shadow-xl relative overflow-hidden">
-                 <div className="absolute top-0 right-0 w-64 h-64 bg-[#3FBA8F] opacity-20 blur-3xl rounded-full transform translate-x-1/2 -translate-y-1/2" />
+                 {/* Decorative element removed for performance */}
                  
                  <div className="relative z-10">
-                   <div className="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center mb-6 backdrop-blur-sm">
+                   <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center mb-6">
                      <Headset className="w-6 h-6 text-emerald-400" />
                    </div>
                    <h3 className="text-2xl font-bold mb-4">Dedicated CCaaS Infrastructure</h3>

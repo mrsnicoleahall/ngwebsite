@@ -73,7 +73,7 @@ const SolutionsPage = () => {
       title: 'NexGen Virtual Workplace Webex',
       description: 'Seamlessly integrate with Cisco Webex for enhanced video conferencing and collaboration capabilities.',
       features: [
-        "Persistent virtual offices powered by Webex meetings - Turn scheduled meetings into always-on workspaces that teams can enter instantly.",
+        "Persistent virtual workspaces powered by Webex meetings - Turn scheduled meetings into always-on workspaces that teams can enter instantly.",
         "Visual floor layout for Webex environments - Organize teams, departments, and projects into structured virtual spaces instead of isolated meeting links.",
         "One-click Webex room launching - Start or join Webex sessions directly from the NexGen environment without hunting for links.",
         "Supervisor and team visibility - See who is active, available, or in meetings across the organization in real time.",
@@ -88,9 +88,9 @@ const SolutionsPage = () => {
   return (
     <>
       <Helmet>
-        <title>Business Solutions | Remote Work Platforms - NexGen</title>
-        <meta name="description" content="Explore NexGen Virtual Workplace solutions for SMBs, enterprises, BPOs, and contact centers. Scalable workplace solutions tailored to your business needs." />
-        <meta name="keywords" content="SMB solutions, enterprise workplace, BPO software, contact center platform, Webex integration, remote work tools" />
+        <title>Business Solutions | Virtual Workplace Platform - NexGen</title>
+        <meta name="description" content="Explore NexGen Virtual Workplace solutions for SMBs, enterprises, BPOs, and contact centers. Build real-time communication, collaboration, and culture for all teams." />
+        <meta name="keywords" content="SMB solutions, enterprise workplace, BPO software, contact center platform, Webex integration, team collaboration, workplace culture" />
       </Helmet>
 
       <div className="bg-white">

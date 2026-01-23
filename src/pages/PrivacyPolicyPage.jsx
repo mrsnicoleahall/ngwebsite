@@ -139,7 +139,7 @@ const PrivacyPolicyPage = () => {
                   NexGen Technologies ("NexGen", "we", "us", or "our") is committed to protecting your privacy. This Privacy Policy explains who we are, how we collect, share, and use personal information about you, and how you can exercise your privacy rights.
                 </p>
                 <p className="mt-4">
-                  We built the NexGen Virtual Workplace to help people connect and collaborate, not to exploit their data. We are committed to processing your data securely, transparently, and only for the purposes for which it was collected. Whether you are a visitor to our website, a user of our virtual office platform, or an attendee at one of our events, safeguarding your information is a core part of our mission.
+                  We built NexGen Virtual Workplace to help people connect and collaborate, not to exploit their data. We are committed to processing your data securely, transparently, and only for the purposes for which it was collected. Whether you are a visitor to our website, a user of our virtual workplace platform, or an attendee at one of our events, safeguarding your information is a core part of our mission.
                 </p>
               </div>
             </motion.div>
@@ -278,7 +278,7 @@ const PrivacyPolicyPage = () => {
                   Customer Content consists of the information, files, chat logs, and transcripts that you or your users provide to NexGen through the use of the service.
                 </p>
                 <p className="mt-4">
-                  We use Customer Content only in connection with providing our services to you, such as processing your files to display them in your virtual office or transmitting your chat messages. We do not monitor, sell, or use Customer Content for any other purposes, except as required by law or as necessary to ensure the security and integrity of our services.
+                  We use Customer Content only in connection with providing our services to you, such as processing your files to display them in your virtual workplace or transmitting your chat messages. We do not monitor, sell, or use Customer Content for any other purposes, except as required by law or as necessary to ensure the security and integrity of our services.
                 </p>
                 <div className="mt-6 p-4 bg-amber-50 border-l-4 border-amber-500 text-amber-900 text-sm">
                   <strong>Important Disclaimer:</strong> While we implement robust security measures to protect your content, you are responsible for maintaining the security of your account credentials. Unauthorized access resulting from compromised user credentials is the responsibility of the account holder.

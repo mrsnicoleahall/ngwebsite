@@ -40,7 +40,7 @@ const EnterpriseSolutionsPage = () => {
     "Record meetings & automated transcripts",
     "Send calendar invites through platform",
     "In-platform chat and whiteboard tools",
-    "Individual virtual offices within floor plans",
+    "Individual virtual workspaces within floor plans",
     "Host visitors like brick-and-mortar meetings",
     "Interactive, customizable floor plans"
   ];
@@ -48,9 +48,9 @@ const EnterpriseSolutionsPage = () => {
   return (
     <>
       <Helmet>
-        <title>Enterprise Solutions | Hybrid Workforce Management Platform</title>
-        <meta name="description" content="Unite your hybrid and in-office teams with custom branded interactive floor plans, real-time collaboration, and 45% productivity increase." />
-        <meta name="keywords" content="enterprise solutions, hybrid workforce, team collaboration, virtual office, enterprise management, remote productivity, cost reduction" />
+        <title>Enterprise Solutions | Virtual Workplace Platform - NexGen</title>
+        <meta name="description" content="Unite all your teams with custom branded interactive floor plans, real-time collaboration, and culture-building tools. For enterprises of any work environment." />
+        <meta name="keywords" content="enterprise solutions, team collaboration, virtual workplace, enterprise management, workplace productivity, business communication platform" />
       </Helmet>
 
       <div className="bg-white min-h-screen font-sans selection:bg-brand-primary selection:text-white">
@@ -158,7 +158,7 @@ const EnterpriseSolutionsPage = () => {
                 viewport={{ once: true }}
                 className="relative"
               >
-                <div className="absolute -inset-4 bg-gradient-to-r from-brand-secondary/20 to-blue-500/20 rounded-full" />
+                {/* Decorative element removed for performance */}
                 <img 
                   src="https://horizons-cdn.hostinger.com/40c5e642-7286-4efc-9977-6fafba669628/screenshot-at-jan-16-09-34-20-QZEpP.png" 
                   alt="Interactive Floor Plan Interface" 

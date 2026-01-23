@@ -34,7 +34,7 @@ const WebexSolutionsPage = () => {
   const features = [
     {
       icon: Video,
-      title: 'Persistent Virtual Offices',
+      title: 'Persistent Virtual Workspaces',
       description: 'Turn scheduled meetings into always-on workspaces that teams can enter instantly. No more hunting for links.'
     },
     {
@@ -75,19 +75,22 @@ const WebexSolutionsPage = () => {
     <>
       <Helmet>
         <title>Webex Integration | NexGen Virtual Workplace</title>
-        <meta name="description" content="Seamlessly integrate Cisco Webex with NexGen Virtual Workplace. Persistent virtual offices, visual floor layouts, and one-click room launching." />
-        <meta name="keywords" content="Webex integration, Cisco Webex, virtual office, video conferencing, team collaboration, enterprise meetings" />
+        <meta name="description" content="Seamlessly integrate Cisco Webex with NexGen Virtual Workplace. Persistent virtual workspaces, visual floor layouts, and one-click room launching for all teams." />
+        <meta name="keywords" content="Webex integration, Cisco Webex, virtual workplace, video conferencing, team collaboration, enterprise meetings" />
       </Helmet>
 
       <div className="bg-white min-h-screen font-sans selection:bg-brand-warm selection:text-white">
 
         {/* Hero Section */}
         <section className="relative min-h-[85vh] flex items-center justify-center overflow-hidden">
-          {/* Background with warm amber gradient */}
+          {/* Background Image with warm amber gradient overlay */}
           <div className="absolute inset-0 z-0">
-            <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-slate-800 to-amber-900/30" />
-            <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-5" />
-            <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-bl from-brand-warm/10 to-amber-400/5 rounded-full" />
+            <img
+              src="https://images.unsplash.com/photo-1573164713714-d95e436ab8d6"
+              alt="Professional video conference meeting"
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-slate-900/90 via-slate-900/70 to-amber-900/50" />
           </div>
 
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20">
@@ -226,7 +229,7 @@ const WebexSolutionsPage = () => {
                   {[
                     { step: '01', title: 'Connect Your Webex Account', desc: 'Simple OAuth integration with your existing Webex deployment.' },
                     { step: '02', title: 'Design Your Virtual Floor', desc: 'Create visual spaces for teams, projects, and departments.' },
-                    { step: '03', title: 'Enter Anytime', desc: 'Team members join their virtual office with one click—Webex powers the connection.' }
+                    { step: '03', title: 'Enter Anytime', desc: 'Team members join their virtual workspace with one click—Webex powers the connection.' }
                   ].map((item, idx) => (
                     <motion.div
                       key={idx}
@@ -254,7 +257,7 @@ const WebexSolutionsPage = () => {
                 viewport={{ once: true }}
                 className="relative"
               >
-                <div className="absolute -inset-4 bg-gradient-to-tr from-brand-warm/20 to-amber-400/20 rounded-3xl" />
+                {/* Decorative element removed for performance */}
                 <img
                   src="https://horizons-cdn.hostinger.com/40c5e642-7286-4efc-9977-6fafba669628/screenshot-at-jan-16-09-34-20-QZEpP.png"
                   alt="NexGen Webex Integration Interface"

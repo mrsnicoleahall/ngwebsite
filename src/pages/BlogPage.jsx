@@ -74,12 +74,12 @@ const BlogPage = () => {
   return (
     <>
       <Helmet>
-        <title>Blog - Remote Work Insights & Virtual Workplace Tips | NexGen</title>
-        <meta name="description" content="Stay updated with the latest insights on virtual workplaces, remote work trends, productivity tips, and business growth strategies from NexGen experts." />
-        <meta name="keywords" content="remote work blog, virtual office tips, workplace trends, productivity insights, business growth strategies, remote collaboration, team management" />
+        <title>Blog - Workplace Insights & Team Collaboration Tips | NexGen</title>
+        <meta name="description" content="Stay updated with the latest insights on virtual workplaces, team collaboration, productivity tips, and business growth strategies from NexGen experts." />
+        <meta name="keywords" content="workplace blog, virtual workplace tips, workplace trends, productivity insights, business growth strategies, team collaboration, team management" />
         <meta property="og:type" content="website" />
-        <meta property="og:title" content="Blog - Remote Work Insights | NexGen Virtual Workplace" />
-        <meta property="og:description" content="Stay updated with the latest insights on virtual workplaces, remote work trends, productivity tips, and business growth strategies." />
+        <meta property="og:title" content="Blog - Workplace Insights | NexGen Virtual Workplace" />
+        <meta property="og:description" content="Stay updated with the latest insights on virtual workplaces, team collaboration, productivity tips, and business growth strategies." />
         <meta property="og:url" content="https://nexgenworkplace.com/blog" />
         <meta property="og:image" content="https://horizons-cdn.hostinger.com/40c5e642-7286-4efc-9977-6fafba669628/nexgenvirtualoffice1-16rGq.png" />
         <meta property="og:site_name" content="NexGen Virtual Workplace" />

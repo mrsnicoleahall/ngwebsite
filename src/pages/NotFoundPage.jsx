@@ -18,11 +18,7 @@ const NotFoundPage = () => {
       <div className="min-h-screen bg-slate-900 flex items-center justify-center relative overflow-hidden px-4">
         {/* Background Elements */}
         <WaveBackground fill="#3FBA8F" opacity={0.1} />
-        <div className="absolute inset-0 bg-slate-900/50 backdrop-blur-[1px]" />
-        
-        {/* Glowing Orbs */}
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-brand-primary/20 rounded-full blur-[128px] animate-pulse" />
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-brand-accent/20 rounded-full blur-[128px] animate-pulse delay-1000" />
+        <div className="absolute inset-0 bg-slate-900/50" />
 
         <div className="relative z-10 max-w-2xl w-full text-center">
           <motion.div

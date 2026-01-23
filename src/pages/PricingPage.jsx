@@ -76,8 +76,8 @@ const PricingPage = () => {
     <>
       <Helmet>
         <title>Pricing Plans - NexGen Virtual Workplace</title>
-        <meta name="description" content="Transparent, flexible pricing for teams of all sizes. Calculate your costs instantly and start building your virtual culture with NexGen." />
-        <meta name="keywords" content="virtual workplace pricing, remote team cost, digital office plans, enterprise pricing" />
+        <meta name="description" content="Transparent, flexible pricing for teams of all sizes. Calculate your costs instantly and start building workplace culture with NexGen." />
+        <meta name="keywords" content="virtual workplace pricing, team collaboration cost, workplace platform plans, enterprise pricing" />
       </Helmet>
 
       <div className="bg-slate-50 min-h-screen relative overflow-x-hidden font-sans selection:bg-[#3FBA8F] selection:text-white">
@@ -246,10 +246,10 @@ const PricingPage = () => {
             >
                {/* Value Prop Card */}
                <div className="bg-gradient-to-br from-slate-900 to-slate-800 text-white p-8 rounded-3xl shadow-xl relative overflow-hidden">
-                 <div className="absolute top-0 right-0 w-64 h-64 bg-[#3FBA8F] opacity-20 blur-3xl rounded-full transform translate-x-1/2 -translate-y-1/2" />
+                 {/* Decorative element removed for performance */}
                  
                  <div className="relative z-10">
-                   <div className="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center mb-6 backdrop-blur-sm">
+                   <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center mb-6">
                      <Crown className="w-6 h-6 text-yellow-400" />
                    </div>
                    <h3 className="text-2xl font-bold mb-4">Enterprise Grade for Everyone</h3>

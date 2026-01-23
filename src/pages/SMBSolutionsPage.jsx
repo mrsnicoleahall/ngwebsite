@@ -66,18 +66,24 @@ const SMBSolutionsPage = () => {
   }];
   return <>
       <Helmet>
-        <title>SMB Workplace Solutions | NexGen Virtual Office</title>
-        <meta name="description" content="Eliminate remote work friction with a unified virtual headquarters. Scale your small business with real-time collaboration." />
+        <title>SMB Workplace Solutions | NexGen Virtual Workplace</title>
+        <meta name="description" content="Unite your small business team with real-time communication, collaboration, and culture. NexGen Virtual Workplace scales with your growth." />
       </Helmet>
 
       <div className="bg-white min-h-screen font-sans selection:bg-brand-primary selection:text-white">
         
         {/* Hero Section */}
-        <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-slate-900 text-white">
-          <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 z-0" />
-          <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-5 z-0" />
-          <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-br from-brand-primary/10 to-orange-400/5 rounded-full" />
-          
+        <section className="relative min-h-screen flex items-center justify-center overflow-hidden text-white">
+          {/* Background Image with Overlay */}
+          <div className="absolute inset-0 z-0">
+            <img
+              src="https://images.unsplash.com/photo-1522071820081-009f0129c71c"
+              alt="Small business team collaborating"
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-slate-900/95 via-slate-900/80 to-slate-900/60" />
+          </div>
+
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-20">
             <motion.div initial="hidden" animate="visible" variants={containerVariants}>
               <motion.div variants={itemVariants} className="inline-block mb-6">
@@ -195,7 +201,7 @@ const SMBSolutionsPage = () => {
               </div>
               
               <div className="relative">
-                <div className="absolute -inset-4 bg-gradient-to-tr from-brand-primary/20 to-orange-400/20 rounded-3xl" />
+                {/* Decorative element removed for performance */}
                 <img src="https://horizons-cdn.hostinger.com/40c5e642-7286-4efc-9977-6fafba669628/2026-01-22_10-26-47-6Sdpd.png" alt="Unified Dashboard Interface" className="relative rounded-2xl shadow-2xl border border-white/50" />
               </div>
             </div>
