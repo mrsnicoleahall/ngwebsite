@@ -176,7 +176,7 @@ const HomePage = () => {
                 <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-slate-200 bg-white">
                   <img
                     alt="Modern workplace with professionals collaborating"
-                    src="https://horizons-cdn.hostinger.com/40c5e642-7286-4efc-9977-6fafba669628/screenshot-at-jan-16-09-34-20-QZEpP.png"
+                    src="/images/homeimage.png"
                     loading="eager"
                     className="w-full h-auto object-cover transform hover:scale-105 transition-transform duration-700"
                   />
