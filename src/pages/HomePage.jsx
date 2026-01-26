@@ -144,7 +144,7 @@ const HomePage = () => {
                    <span className="text-brand-primary font-semibold tracking-wide uppercase text-xs">Virtual Workplace Platform</span>
                 </div>
                 <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-slate-900 mb-6 leading-tight">
-                  Mandates Don't Build Culture. {' '}
+                 Return-to-Office Mandates Don't Build Culture. {' '}
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary to-brand-accent">
                     Connection Does.
                   </span>
